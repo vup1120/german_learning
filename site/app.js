@@ -348,7 +348,7 @@
         <span class="step-n">${dwDone ? icon('check', 20) : icon('play', 20)}</span>
         <span class="grow"><h3 lang="de">Kurz und leicht</h3><span class="muted small">DW ${esc(dwDayLabel(latest.id))}的影片新聞：看影片、讀逐字稿、玩複習遊戲（也算「新聞」這一步）${dwStreak() ? ` · 連續 ${dwStreak()} 天` : ''}</span></span>
         ${dwDone ? '<span class="tag good">完成</span>' : ''}</a>` : '';
-    return `${header('Heute', '四步驟，約 15 分鐘，做完就結束')}
+    return `${header('Heute', '四步驟，約 15 分鐘，做完就結束', '#/')}
       <div class="stack">${html}</div>
       ${dwCard ? `<h2>每日影片新聞</h2><div class="stack">${dwCard}</div>` : ''}
       <div class="card night"><h3>${all ? '今天完成了' : '每步 10 XP，四步全完成再加 20 XP'}</h3>
@@ -406,7 +406,7 @@
     const dwLatest = (DATA.dw.episodes || [])[0];
     const dwLink = dwLatest ? `<a class="card step" href="#/dw/${esc(dwLatest.id)}"><span class="step-n">${icon('play', 20)}</span>
         <span class="grow"><h3 lang="de">Kurz und leicht</h3><span class="muted small">DW ${esc(dwDayLabel(dwLatest.id))}的 A2 影片新聞，附逐字稿和複習遊戲</span></span>${icon('next', 18)}</a>` : '';
-    return `${header('Nachrichten', updated ? `更新於 ${updated} · 共 ${total} 則` : '德國與慕尼黑每日新聞')}
+    return `${header('Nachrichten', updated ? `更新於 ${updated} · 共 ${total} 則` : '德國與慕尼黑每日新聞', '#/')}
       ${dwLink}
       <p class="muted small">這裡只顯示標題和摘要，全文請到原網站閱讀。「和 ChatGPT 聊」會複製一段提示詞，讓它用簡單德語解釋並問你看法。</p>
       ${groups.length ? body : none}`;
@@ -624,11 +624,11 @@
     const total = Object.keys(S.cards).length;
     if (!ui.queue) { ui.queue = shuffle(dueCards()).slice(0, 15); ui.shown = false; ui.reviewed = 0; ui.again = {}; }
     if (!total) {
-      return `${header('Wiederholen', '複習')}<div class="card"><p>還沒有卡片。在任何一區點開句子看中文，它就會自動加入複習。</p></div><a class="btn" href="#/">回到地圖</a>`;
+      return `${header('Wiederholen', '複習', '#/')}<div class="card"><p>還沒有卡片。在任何一區點開句子看中文，它就會自動加入複習。</p></div><a class="btn" href="#/">回到地圖</a>`;
     }
     if (!ui.queue.length) {
       markStep('review');
-      return `${header('Wiederholen', '複習')}<div class="card flash"><div class="flash-de">${ui.reviewed ? `完成 ${ui.reviewed} 張` : '今天沒有到期的卡片'}</div>
+      return `${header('Wiederholen', '複習', '#/')}<div class="card flash"><div class="flash-de">${ui.reviewed ? `完成 ${ui.reviewed} 張` : '今天沒有到期的卡片'}</div>
         <p class="muted">共有 ${total} 張卡片，下一批會在到期日回來。</p></div><a class="btn" href="#/heute">回到今日任務</a>`;
     }
     const de = ui.queue[0];
@@ -654,7 +654,7 @@
         return `<button type="button" class="${cls}" data-act="review-artikel" data-art="${art}" lang="de" ${artAnswered ? 'disabled' : ''}>${art}</button>`;
       }).join('')
     }</div>${artAnswered ? `<p class="artikel-feedback ${ui.artikelPicked === parsed.art ? 'good' : 'bad'}">${ui.artikelPicked === parsed.art ? '冠詞答對了' : `正確冠詞是 ${parsed.art}`}</p>` : ''}` : '';
-    return `${header('Wiederholen', `還剩 ${ui.queue.length} 張`)}
+    return `${header('Wiederholen', `還剩 ${ui.queue.length} 張`, '#/')}
       <div class="card flash">
         ${c.src ? `<span class="tag" style="align-self:center">${esc(c.src)}</span>` : ''}
         <div class="flash-de" lang="de">${flashDeHtml}</div>
@@ -719,7 +719,7 @@
     const example = c.examples[c.exampleIndex || 0];
     const scene = COACH_SCENES[c.scene || 0];
     const step = c.stage || 0;
-    const blocks = [header('Sprechen · 分步對話', c.src + ' · ' + c.de)];
+    const blocks = [`<div class="topbar"><button type="button" class="back" data-act="coach-exit" aria-label="返回">${icon('back', 20)}</button><div class="grow"><h1>Sprechen · 分步對話</h1><p class="muted small">${esc(c.src + ' · ' + c.de)}</p></div></div>`];
     blocks.push('<div class="card coach-progress"><div class="row">' +
       '<span class="tag">聽力 → 跟讀 → 回答 → 追問</span><span class="tag">' + (step ? Math.min(step, 5) : 0) +
       ' / 5</span></div>' + (step ? '<p class="muted small">每一步都能先聽德語、跟讀，再自己回答。</p>' : '') + '</div>');
@@ -1278,9 +1278,12 @@
   }
   function renderTabs(top) {
     const due = dueCards().length;
-    const tabs = [['', '#/', 'map', '地圖'], ['heute', '#/heute', 'sun', '今天'], ['dw', '#/dw', 'play', 'DW'], ['news', '#/news', 'news', '新聞'], ['review', '#/review', 'cards', '複習']];
+    const tabs = [['', '#/', 'map', '地圖'], ['heute', '#/heute', 'sun', '今天'], ['news', '#/news', 'news', '新聞'], ['review', '#/review', 'cards', '複習']];
     const dwNew = dwTodayOpen();
-    tabbar.innerHTML = tabs.map(([key, href, ic, label]) => `<a class="tab" href="${href}" ${top === key ? 'aria-current="page"' : ''}>${icon(ic, 22)}<span>${label}</span>${key === 'review' && due ? `<span class="badge" aria-label="${due} 張到期">${due}</span>` : ''}${key === 'dw' && dwNew ? '<span class="badge" aria-label="今天的 DW 新集數還沒完成">新</span>' : ''}</a>`).join('');
+    tabbar.innerHTML = tabs.map(([key, href, ic, label]) => {
+      const current = top === key || (key === 'news' && top === 'dw');
+      return `<a class="tab" href="${href}" ${current ? 'aria-current="page"' : ''}>${icon(ic, 22)}<span>${label}</span>${key === 'review' && due ? `<span class="badge" aria-label="${due} 張到期">${due}</span>` : ''}${key === 'news' && dwNew ? '<span class="badge" aria-label="今天的 DW 新集數還沒完成">新</span>' : ''}</a>`;
+    }).join('');
   }
 
   // ---------- actions ----------
