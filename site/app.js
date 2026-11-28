@@ -1080,9 +1080,19 @@
       <div class="stack dw-games" data-no-auto-speech>${cards}</div>`;
   }
 
-  function dwNewGame(gid, items) {
+  function dwNewGame(gid, items, savedMatch) {
     const base = { gid, items, i: 0, score: 0, done: false };
-    if (gid === 'match') return Object.assign(base, { r: 0, sel: null, matched: {}, wrong: 0, flash: null, total: items.reduce((n, r) => n + r.pairs.length, 0) });
+    if (gid === 'match') {
+      const matched = savedMatch && savedMatch.matched ? Object.assign({}, savedMatch.matched) : {};
+      const wrong = savedMatch && savedMatch.wrong ? savedMatch.wrong : 0;
+      const nextRound = items.findIndex((round) => !round.pairs.every((x) => matched[x.id]));
+      const r = nextRound >= 0 ? nextRound : Math.max(0, items.length - 1);
+      return Object.assign(base, {
+        r, sel: null, matched, wrong, flash: null,
+        score: Object.keys(matched).length,
+        total: items.reduce((n, round) => n + round.pairs.length, 0),
+      });
+    }
     if (gid === 'cloze') return Object.assign(base, { picked: null, typed: '', mode: ui.dwClozeMode || 'choice', total: items.length });
     if (gid === 'puzzle') return Object.assign(base, { picked: [], state: '', firstTry: true, total: items.length });
     return Object.assign(base, { picked: null, total: items.length });
@@ -1538,10 +1548,12 @@
     'dw-game'(el) {
       const ep = dwCurrent();
       if (!ep) return;
-      const items = dwGamesFor(ep)[el.dataset.g] || [];
+      const gid = el.dataset.g;
+      const items = dwGamesFor(ep)[gid] || [];
       if (!items.length) return;
       ui.dwTab = 'games';
-      ui.dwGame = dwNewGame(el.dataset.g, items);
+      const saved = gid === 'match' ? dwState(ep.id).matchProgress : null;
+      ui.dwGame = dwNewGame(gid, items, saved);
       render(); dwScrollToGame();
     },
     'dw-game-exit'() { ui.dwGame = null; render(); },
@@ -1549,6 +1561,7 @@
       const ep = dwCurrent();
       if (!ep || !ui.dwGame) return;
       const gid = ui.dwGame.gid;
+      if (gid === 'match') { delete dwState(ep.id).matchProgress; save(); }
       const fresh = DW.buildGames(ep, `${ep.id}:${Date.now()}`)[gid];
       ui.dwGame = dwNewGame(gid, fresh && fresh.length ? fresh : ui.dwGame.items);
       render(); dwScrollToGame();
@@ -1565,12 +1578,19 @@
       if (!g.sel) { g.flash = { hint: true }; render(); return; }
       if (g.sel === el.dataset.id) { g.matched[g.sel] = true; g.score += 1; addXp(2); g.flash = null; }
       else { g.wrong += 1; g.flash = { def: el.dataset.id }; }
+      const ep = dwCurrent();
+      if (ep) {
+        dwState(ep.id).matchProgress = { matched: Object.assign({}, g.matched), wrong: g.wrong };
+        save();
+      }
       g.sel = null;
       render();
     },
     'dw-match-next'() {
       const g = ui.dwGame;
       if (g.r + 1 < g.items.length) { g.r += 1; g.sel = null; g.flash = null; render(); dwScrollToGame(); return; }
+      const ep = dwCurrent();
+      if (ep) delete dwState(ep.id).matchProgress;
       g.score = Math.max(0, g.total - g.wrong);
       dwFinishGame(g); render(); dwScrollToGame();
     },
