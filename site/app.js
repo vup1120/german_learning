@@ -106,7 +106,7 @@
   }
 
   // ---------- data ----------
-  const DATA = { movies: { movies: [] }, life: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' } };
+  const DATA = { movies: { movies: [] }, life: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {} };
   async function getJson(path, fallback) {
     try {
       const res = await fetch(path, { cache: 'no-cache' });
@@ -115,7 +115,7 @@
     } catch (err) { return fallback; }
   }
   async function loadData() {
-    const [life, test, drive, cards, friends, movies, news, dw] = await Promise.all([
+    const [life, test, drive, cards, friends, movies, news, dw, dwZh] = await Promise.all([
       getJson('content/life.json', DATA.life),
       getJson('content/einbuergerung.json', DATA.test),
       getJson('content/fahrpruefung.json', DATA.drive),
@@ -124,8 +124,9 @@
       getJson('data/movies.json', DATA.movies),
       getJson('data/news.json', DATA.news),
       getJson('data/dw/index.json', DATA.dw),
+      getJson('content/dw_glossar_zh.json', DATA.dwZh),
     ]);
-    Object.assign(DATA, { life, test, drive, cards, friends, movies, news, dw });
+    Object.assign(DATA, { life, test, drive, cards, friends, movies, news, dw, dwZh });
   }
 
   // ---------- per-render registry (keeps data out of HTML attributes) ----------
@@ -632,6 +633,11 @@
     }
     const de = ui.queue[0];
     const c = S.cards[de];
+    const mappedZh = DATA.dwZh && DATA.dwZh[de];
+    if (mappedZh && (!c.zh || !/[\u4e00-\u9fff]/.test(c.zh))) {
+      c.zh = c.zh && c.zh !== mappedZh ? `${mappedZh}（${c.zh}）` : mappedZh;
+      save();
+    }
     const examples = c.examples || usageExamples(de, c.zh, '', null);
     const i = put({ de, zh: c.zh, src: c.src, examples });
     const parsed = splitArtikel(de);
@@ -1026,7 +1032,9 @@
     if (inferred) art = 'das';
     const cardDe = g ? (g.say || dwCleanTerm(g.term)) : (art ? `${art} ${word}` : word);
     const examples = g ? dwGlossExamples(ep, g) : [{ scene: 'DW 新聞原句', de: s.de, zh: '' }];
-    const i = put({ de: cardDe, zh: g ? g.definition : `例句：${s.de}`, src: `DW ${dwDayLabel(ep.id)}`, examples, say: g ? g.say : word });
+    const gZh = g ? (g.zh || (DATA.dwZh && (DATA.dwZh[cardDe] || DATA.dwZh[g.term])) || '') : '';
+    const cardZh = g ? (gZh ? `${gZh}（${g.definition}）` : g.definition) : `例句：${s.de}`;
+    const i = put({ de: cardDe, zh: cardZh, src: `DW ${dwDayLabel(ep.id)}`, examples, say: g ? g.say : word });
     const added = !!S.cards[cardDe];
     const head = g ? renderDeWithArtikel(dwCleanTerm(g.term)) : (art ? `${artikelBadge(art)} ${esc(word)}` : esc(word));
     const dict = encodeURIComponent(g ? (g.say || '').replace(/^(der|die|das|etwas|sich)\s+/, '') : word);
@@ -1050,8 +1058,9 @@
       const de = g.say || dwCleanTerm(g.term);
       const sentence = dwExampleSentence(ep, g);
       const extra = g.term !== de ? `寫法：${g.term}` : '';
-      const note = [extra, sentence ? `新聞原句：${sentence}` : ''].filter(Boolean).join(' · ');
-      return phraseCard(de, g.definition, note, src, null, { examples: dwGlossExamples(ep, g), meaningLang: 'de' });
+      const gZh = g.zh || (DATA.dwZh && (DATA.dwZh[de] || DATA.dwZh[g.term])) || '';
+      const note = [gZh ? `德文解釋：${g.definition}` : '', extra, sentence ? `新聞原句：${sentence}` : ''].filter(Boolean).join(' · ');
+      return phraseCard(de, gZh || g.definition, note, src, null, { examples: dwGlossExamples(ep, g), meaningLang: gZh ? '' : 'de' });
     }).join('');
     const nouns = ep.glossary.map((g) => ({ de: dwCleanTerm(g.term), zh: g.definition, example_de: dwExampleSentence(ep, g) }));
     return `<p class="muted small">DW 的 Glossar 用簡單的德文解釋單字。點卡片看解釋，同時加入間隔複習；「分步對話練習」會用新聞原句帶你跟讀和回答。</p>
