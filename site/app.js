@@ -106,7 +106,7 @@
   }
 
   // ---------- data ----------
-  const DATA = { movies: { movies: [] }, life: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {} };
+  const DATA = { movies: { movies: [] }, life: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {}, richExamples: {} };
   async function getJson(path, fallback) {
     try {
       const res = await fetch(path, { cache: 'no-cache' });
@@ -115,7 +115,7 @@
     } catch (err) { return fallback; }
   }
   async function loadData() {
-    const [life, test, drive, cards, friends, movies, news, dw, dwZh] = await Promise.all([
+    const [life, test, drive, cards, friends, movies, news, dw, dwZh, richExamples] = await Promise.all([
       getJson('content/life.json', DATA.life),
       getJson('content/einbuergerung.json', DATA.test),
       getJson('content/fahrpruefung.json', DATA.drive),
@@ -125,8 +125,9 @@
       getJson('data/news.json', DATA.news),
       getJson('data/dw/index.json', DATA.dw),
       getJson('content/dw_glossar_zh.json', DATA.dwZh),
+      getJson('content/examples_rich.json', DATA.richExamples),
     ]);
-    Object.assign(DATA, { life, test, drive, cards, friends, movies, news, dw, dwZh });
+    Object.assign(DATA, { life, test, drive, cards, friends, movies, news, dw, dwZh, richExamples });
   }
 
   // ---------- per-render registry (keeps data out of HTML attributes) ----------
@@ -142,25 +143,20 @@
     </div>`;
   }
   function usageExamples(de, zh, note, original) {
+    const rich = DATA.richExamples && DATA.richExamples[de];
+    if (Array.isArray(rich) && rich.length) return rich;
     // Prefer the curated, original example sentence in the lesson data.
     const provided = original && original.de ? original : null;
     const match = !provided ? String(note || '').match(/^(.+?)（(.+?)）/) : null;
     const fullSentence = /[.!?。！？]$/.test(String(de).trim()) || /\s/.test(de) && /[.!?]/.test(de);
-    const base = provided ? provided.de : match ? match[1] :
-      fullSentence ? de : 'Kannst du mir erklären, was „' + de + '“ bedeutet?';
-    const baseZh = provided ? provided.zh || zh : match ? match[2] :
-      fullSentence ? zh : '你能跟我解釋「' + de + '」是什麼意思嗎？';
-    const fallback = !provided && !match && !fullSentence;
-    return [
-      { scene: fallback ? '用法詢問' : '原創例句', de: base, zh: baseZh },
-      { scene: '朋友聊天 · 兩人對話',
-        de: 'A: Wie war dein Tag? B: ' + base + ' A: Ach so! Erzähl mir mehr.',
-        zh: 'A：你今天過得如何？B：' + baseZh + ' A：原來如此！再多跟我說一些。' },
-      { scene: '日常交流 · 說明原因',
-        de: 'A: Kannst du mir die Situation erklären? B: ' + base +
-          ' A: Was bedeutet das für dich?',
-        zh: 'A：你能解釋一下目前的情況嗎？B：' + baseZh + ' A：這對你而言有什麼意義？' },
-    ];
+    if (provided) return [{ scene: '原創例句', de: provided.de, zh: provided.zh || zh }];
+    if (match) return [{ scene: '原創例句', de: match[1], zh: match[2] }];
+    if (fullSentence) return [{ scene: '原句練習', de, zh }];
+    return [{
+      scene: '實用問法',
+      de: 'Wie benutzt man „' + de + '“ in einem natürlichen Satz?',
+      zh: '「' + de + '」在自然的句子裡要怎麼用？',
+    }];
   }
   const ARTIKEL = ['der', 'die', 'das'];
   function splitArtikel(de) {
@@ -204,14 +200,14 @@
         '" aria-label="播放德文發音" title="播放德文發音">' + icon('sound', 20) + '</button></div>' +
       '</div>' +
       (open ? '<div class="phrase-extra"><div class="row phrase-caption">' +
-          '<strong>可切換的情境例句</strong><span class="tag">' + esc(selected.scene) + ' · ' + (n + 1) +
-          ' / ' + examples.length + '</span></div>' +
+          '<strong>' + (examples.length > 1 ? '可切換的情境例句' : '情境例句') + '</strong><span class="tag">' + esc(selected.scene) + (examples.length > 1 ? ' · ' + (n + 1) +
+          ' / ' + examples.length : '') + '</span></div>' +
           '<p class="phrase-example-de" lang="de">' + esc(selected.de) + '</p>' +
           '<p class="muted small">' + esc(selected.zh) + '</p>' +
           '<div class="phrase-tools">' +
             '<button class="btn ghost" data-act="example-say" data-i="' + i + '">' +
             icon('sound', 18) + ' 聽例句</button>' +
-            '<button class="btn ghost" data-act="example-next" data-i="' + i + '">換一個情境</button>' +
+            (examples.length > 1 ? '<button class="btn ghost" data-act="example-next" data-i="' + i + '">換一個情境</button>' : '') +
             '<button class="btn" data-act="coach" data-i="' + i + '">分步對話練習</button>' +
           '</div></div>' : '') +
       '</div>';

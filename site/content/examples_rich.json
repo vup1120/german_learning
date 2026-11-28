@@ -1,0 +1,202 @@
+{
+  "das Grundgesetz": [
+    { "scene": "日常討論", "de": "Im Alltag merkt man kaum, wie sehr uns das Grundgesetz schützt – bis man sich fragt, warum niemand einfach zensiert werden darf.", "zh": "平常不太會意識到基本法有多保護我們，直到你思考為什麼沒人能隨便審查言論。" },
+    { "scene": "B1/B2 句型", "de": "Obwohl das Grundgesetz schon 1949 verabschiedet wurde, bildet es bis heute das Fundament für das Zusammenleben in Deutschland.", "zh": "雖然基本法早在 1949 年就通過了，但它至今仍是德國社會共同生活的基石。" },
+    { "scene": "常見搭配", "de": "etwas verstößt gegen das Grundgesetz（某事違反基本法）／im Grundgesetz verankert sein（明載於基本法中）", "zh": "考試與新聞最常用的搭配：verstoßen gegen（違反）、verankert sein（明文保障）。" }
+  ],
+  "die Menschenwürde": [
+    { "scene": "日常討論", "de": "Egal, woher jemand kommt oder wie viel Geld er hat: Die Menschenwürde gilt für jeden, ohne Ausnahme.", "zh": "不管一個人來自哪裡、有多少錢，人性尊嚴適用於每個人，沒有例外。" },
+    { "scene": "B1/B2 句型", "de": "Weil die Menschenwürde unantastbar ist, muss der Staat eingreifen, sobald Menschen erniedrigt oder diskriminiert werden.", "zh": "正因為人性尊嚴不可侵犯，一旦有人遭到貶低或歧視，國家就必須介入。" },
+    { "scene": "常見搭配", "de": "die Würde des Menschen achten und schützen（尊重並保護人性尊嚴）", "zh": "基本法第 1 條經典動詞搭配：achten（尊重）與 schützen（保護）。" }
+  ],
+  "die Grundrechte": [
+    { "scene": "日常討論", "de": "Viele halten ihre Grundrechte für selbstverständlich, dabei mussten andere Generationen hart dafür kämpfen.", "zh": "很多人把基本權利當成理所當然，其實那是前幾代人努力爭取來的。" },
+    { "scene": "B1/B2 句型", "de": "Grundrechte schützen die Bürgerinnen und Bürger vor allem dann, wenn staatliche Stellen ihre Macht überschreiten.", "zh": "當國家機關越權時，基本權利尤其能保護公民。" },
+    { "scene": "常見搭配", "de": "sich auf seine Grundrechte berufen（援引自己的基本權利）／Grundrechte einschränken（限制基本權利）", "zh": "常用動詞：sich berufen auf + Akk.（援引）。" }
+  ],
+  "die Gewaltenteilung": [
+    { "scene": "日常討論", "de": "Stell dir vor, wer Gesetze macht, dürfte auch gleich selbst urteilen – genau das verhindert die Gewaltenteilung.", "zh": "試想如果立法的人還能同時當法官判決，那會怎樣——權力分立正是為了防止這種事。" },
+    { "scene": "B1/B2 句型", "de": "Durch die Gewaltenteilung kontrollieren sich Parlament, Regierung und Gerichte gegenseitig, damit niemand allein entscheidet.", "zh": "透過權力分立，國會、政府與法院互相制衡，避免由單一方獨斷。" },
+    { "scene": "常見搭配", "de": "das Prinzip der Gewaltenteilung（權力分立原則）", "zh": "三權：Legislative（立法）、Exekutive（行政）、Judikative（司法）。" }
+  ],
+  "der Rechtsstaat": [
+    { "scene": "日常討論", "de": "In einem Rechtsstaat kannst du sogar gegen eine Behörde klagen, wenn du glaubst, dass ein Bescheid falsch ist.", "zh": "在法治國家裡，如果你認為行政機關的處分有誤，甚至可以對機關提起訴訟。" },
+    { "scene": "B1/B2 句型", "de": "Ein Rechtsstaat funktioniert nur dann verlässlich, wenn alle – auch Politikerinnen und Polizisten – an dieselben Gesetze gebunden sind.", "zh": "只有當所有人——包括政治人物與警察——都受同一套法律約束時，法治國家才能可靠運作。" },
+    { "scene": "常見搭配", "de": "sich auf den Rechtsstaat verlassen können（能夠信賴法治國家）", "zh": "形容詞：rechtsstaatlich（符合法治原則的）。" }
+  ],
+  "der Sozialstaat": [
+    { "scene": "日常討論", "de": "Als mein Nachbar plötzlich arbeitslos wurde, hat ihn der Sozialstaat erst mal aufgefangen, bis er eine neue Stelle fand.", "zh": "我鄰居突然失業時，社會福利國家機制先接住了他，直到他找到新工作。" },
+    { "scene": "B1/B2 句型", "de": "Obwohl viele über hohe Abgaben klagen, schätzen die meisten den Sozialstaat, sobald sie selbst krank oder pflegebedürftig werden.", "zh": "雖然很多人抱怨稅負高，但一旦自己生病或需要長照時，多數人都會慶幸有社會福利國家。" },
+    { "scene": "常見搭配", "de": "soziale Absicherung（社會保障）／das Sozialstaatsprinzip（社會福利國家原則）", "zh": "涵蓋健保、失業給付、養老金與基本生活保障。" }
+  ],
+  "der Bundesstaat": [
+    { "scene": "日常討論", "de": "Dass Schulferien in Bayern ganz anders liegen als in Berlin, liegt einfach daran, dass Deutschland ein Bundesstaat ist.", "zh": "巴伐利亞的學校假期跟柏林完全不同，就是因為德國是聯邦制國家。" },
+    { "scene": "B1/B2 句型", "de": "In einem Bundesstaat bleiben kulturelle und regionale Unterschiede erhalten, während der Bund gemeinsame Rahmenbedingungen schafft.", "zh": "在聯邦制國家中，各地文化與區域差異得以保留，同時由聯邦制定共同框架。" },
+    { "scene": "常見搭配", "de": "Aufgaben zwischen Bund und Ländern aufteilen（在聯邦與各邦之間分配職權）", "zh": "形容詞：föderal（聯邦制的）。" }
+  ],
+  "der Bundestag": [
+    { "scene": "日常討論", "de": "Hast du gestern die Debatte im Bundestag gesehen? Da ging es ziemlich hitzig zur Sache.", "zh": "你昨天有看聯邦議院的辯論嗎？現場交鋒相當激烈。" },
+    { "scene": "B1/B2 句型", "de": "Im Bundestag sitzen Abgeordnete aus verschiedenen Parteien, die nicht nur Gesetze beschließen, sondern auch die Regierung kontrollieren.", "zh": "聯邦議院裡有各黨派的議員，他們不僅表決法律，也負責監督政府。" },
+    { "scene": "常見搭配", "de": "ein Gesetz im Bundestag verabschieden（在聯邦議院通過法案）", "zh": "任期通常為四年（vier Jahre）。" }
+  ],
+  "der Bundesrat": [
+    { "scene": "日常討論", "de": "Manchmal blockiert der Bundesrat ein Gesetz, wenn die Bundesländer sagen: Das kostet uns zu viel Geld.", "zh": "有時候如果各邦覺得某項法案花太多錢，聯邦參議院就會把它擋下來。" },
+    { "scene": "B1/B2 句型", "de": "Über den Bundesrat bringen die Landesregierungen ihre Interessen direkt in die Bundespolitik ein.", "zh": "透過聯邦參議院，各邦政府能把地方利益直接帶入聯邦政治。" },
+    { "scene": "常見搭配", "de": "die Zustimmung des Bundesrates brauchen（需要聯邦參議院的同意）", "zh": "注意區分：Bundestag 是人民選出的聯邦議院，Bundesrat 是各邦政府代表。" }
+  ],
+  "die Bundesversammlung": [
+    { "scene": "日常討論", "de": "Die Bundesversammlung tritt eigentlich nur alle fünf Jahre zusammen – genau dann, wenn ein neuer Bundespräsident gewählt wird.", "zh": "聯邦大會其實每五年才召開一次——專門用來選出新任聯邦總統。" },
+    { "scene": "B1/B2 句型", "de": "Zur Bundesversammlung gehören neben den Bundestagsabgeordneten genauso viele Vertreterinnen und Vertreter aus den Bundesländern.", "zh": "聯邦大會除了聯邦議院議員外，還包含同等數量的各邦代表。" },
+    { "scene": "常見搭配", "de": "die Bundesversammlung einberufen（召開聯邦大會）", "zh": "常見考題陷阱：聯邦總統由 Bundesversammlung 選出，總理才是由 Bundestag 選出。" }
+  ],
+  "das Bundesverfassungsgericht": [
+    { "scene": "日常討論", "de": "Wenn Politiker ein Gesetz durchdrücken, das unfair wirkt, landet es oft schneller in Karlsruhe beim Bundesverfassungsgericht, als man denkt.", "zh": "如果政治人物硬推看似不公的法律，案子往往很快就會被送到卡爾斯魯爾的聯邦憲法法院。" },
+    { "scene": "B1/B2 句型", "de": "Das Bundesverfassungsgericht hat das letzte Wort, sobald geklärt werden muss, ob ein Gesetz mit dem Grundgesetz vereinbar ist.", "zh": "一旦需要釐清某項法律是否合乎基本法，就由聯邦憲法法院做最終裁決。" },
+    { "scene": "常見搭配", "de": "Verfassungsbeschwerde einlegen（提起憲法訴願）", "zh": "所在地：Karlsruhe（卡爾斯魯爾）。" }
+  ],
+  "die Meinungsfreiheit": [
+    { "scene": "日常討論", "de": "Meinungsfreiheit heißt, dass ich die Regierung kritisieren darf – es heißt aber nicht, dass ich andere beleidigen kann.", "zh": "言論自由表示我可以批評政府，但不代表我可以隨意侮辱別人。" },
+    { "scene": "B1/B2 句型", "de": "Wer seine Meinung offen sagt, muss allerdings auch damit rechnen, dass andere ihr entschieden widersprechen.", "zh": "公開表達意見的人，同時也必須接受別人可能會強烈反對你的看法。" },
+    { "scene": "常見搭配", "de": "von der Meinungsfreiheit Gebrauch machen（行使言論自由）", "zh": "界線：不得涉及毀謗、侮辱（Beleidigung）或煽動仇恨（Volksverhetzung）。" }
+  ],
+  "die Gleichberechtigung": [
+    { "scene": "日常討論", "de": "Auf dem Papier steht Gleichberechtigung schon lange, aber bei Löhnen und Hausarbeit diskutieren viele Paare immer noch darüber.", "zh": "男女平等寫在法律上很久了，但講到薪資和家務分工，很多伴侶到現在還在爭論。" },
+    { "scene": "B1/B2 句型", "de": "Seit 1949 gilt die Gleichberechtigung von Männern und Frauen im Grundgesetz, doch im Alltag braucht es oft noch viel Engagement.", "zh": "自 1949 年起男女平等就明載於基本法中，但在日常生活裡往往還需要持續努力落實。" },
+    { "scene": "常見搭配", "de": "sich für Gleichberechtigung einsetzen（致力於推動平等權利）", "zh": "形容詞：gleichberechtigt（享有平等權利的）。" }
+  ],
+  "die Opposition": [
+    { "scene": "日常討論", "de": "Ohne eine starke Opposition würde die Regierung wohl kaum jemandem genau erklären müssen, wofür sie das Geld ausgibt.", "zh": "如果沒有強而有力的反對黨，政府大概也不太需要向誰仔細交代錢花去哪裡了。" },
+    { "scene": "B1/B2 句型", "de": "In einer Demokratie ist die Opposition kein Störfaktor, sondern eine unverzichtbare Kontrollinstanz.", "zh": "在民主制度裡，反對黨不是搗亂者，而是不可或缺的監督力量。" },
+    { "scene": "常見搭配", "de": "in der Opposition sitzen（擔任在野黨）／Kritik aus der Opposition（來自反對黨的批評）", "zh": "反義概念：die Regierungskoalition（執政聯盟）。" }
+  ],
+  "die freiheitliche demokratische Grundordnung": [
+    { "scene": "日常討論", "de": "Der Begriff klingt zwar sperrig, meint aber etwas ganz Konkretes: freie Wahlen, unabhängige Gerichte und Schutz vor Willkür.", "zh": "這個詞聽起來很繞口，但意思很具體：自由選舉、獨立司法，以及不受國家恣意對待的保障。" },
+    { "scene": "B1/B2 句型", "de": "Wer sich einbürgern lassen möchte, bekennt sich ausdrücklich zur freiheitlichen demokratischen Grundordnung.", "zh": "想要申請歸化入籍的人，必須明確表態認同自由民主基本秩序。" },
+    { "scene": "常見搭配", "de": "sich zur freiheitlichen demokratischen Grundordnung bekennen（宣誓／認同自由民主基本秩序）", "zh": "核心要素：人性尊嚴、民主、法治、權力分立與多黨制。" }
+  ],
+  "Guten Morgen! Na, auch schon so früh unterwegs?": [
+    { "scene": "樓梯間巧遇", "de": "Guten Morgen! Na, auch schon so früh unterwegs? – Ja, der Zug fährt heute zehn Minuten früher.", "zh": "早安！你也這麼早出門啊？——對啊，今天火車提早十分鐘開。" },
+    { "scene": "延伸接話", "de": "Wenn es draußen noch dunkel ist, fällt das Aufstehen echt schwer, oder?", "zh": "外面天還黑的時候，起床真的很痛苦對吧？" },
+    { "scene": "語氣說明", "de": "用「Na, …?」開場比單純說 Guten Morgen 更熟絡，適合跟見過幾次的鄰居拉近距離。", "zh": "口語小技巧：加上 schon so früh（這麼早），對方很容易順著回答去哪裡。" }
+  ],
+  "Wohnen Sie schon lange hier im Haus?": [
+    { "scene": "剛搬來破冰", "de": "Wohnen Sie schon lange hier im Haus? Wir sind erst letzte Woche eingezogen und kennen uns noch kaum aus.", "zh": "您住這棟樓很久了嗎？我們上週才剛搬來，對附近還不太熟。" },
+    { "scene": "順便問問題", "de": "Wohnen Sie schon lange hier im Haus? Wissen Sie vielleicht, wann immer die gelbe Tonne abgeholt wird?", "zh": "您住這裡很久了嗎？請問您知道黃色垃圾桶通常什麼時候收嗎？" },
+    { "scene": "禮貌切換", "de": "如果對方看起來年紀相仿、態度輕鬆，之後可以再補一句：Wir können uns auch gern duzen, wenn Sie möchten.", "zh": "從敬稱 Sie 過渡到自然互動的實用補充。" }
+  ],
+  "Könnten Sie vielleicht ein Paket für mich annehmen?": [
+    { "scene": "傳訊息請託", "de": "Hallo Frau Huber, ich bin morgen leider im Büro. Könnten Sie vielleicht ein Paket für mich annehmen, falls es klingelt?", "zh": "Huber 女士您好，我明天剛好在辦公室。如果有人按鈴，可以請您幫我代收一個包裹嗎？" },
+    { "scene": "拿包裹道謝", "de": "Vielen Dank fürs Annehmen! Hier ist eine Kleinigkeit für Sie – entschuldigen Sie die Umstände.", "zh": "非常感謝幫我代收！這是一點小心意——不好意思麻煩您了。" },
+    { "scene": "常見搭配", "de": "ein Paket annehmen（收包裹）／einen Abholschein im Briefkasten haben（信箱裡有領取單）", "zh": "德國生活高頻詞：Abstellgenehmigung（放門口授權）。" }
+  ],
+  "Entschuldigung, war es gestern Abend bei uns zu laut?": [
+    { "scene": "主動致意", "de": "Entschuldigung, war es gestern Abend bei uns zu laut? Die Kinder hatten Besuch und waren ziemlich aufgedreht.", "zh": "不好意思，昨晚我們家會不會太吵？孩子有同學來家裡玩，有點太興奮了。" },
+    { "scene": "事前預告", "de": "Wir feiern am Samstag Geburtstag – falls es etwas später wird, sagen Sie mir bitte einfach kurz Bescheid.", "zh": "我們週六要慶生——如果稍微晚一點，請隨時傳訊息跟我說一聲。" },
+    { "scene": "實用詞彙", "de": "die Ruhezeit（安靜時段，通常 22:00 後與週日全天）／hellhörig（隔音不好、容易聽到聲音）", "zh": "在德國租屋非常實用的兩個關鍵字。" }
+  ],
+  "Sagen Sie einfach Bescheid, wenn Sie etwas brauchen.": [
+    { "scene": "熱心鄰居", "de": "Ich fahre gleich noch zum Supermarkt – sagen Sie einfach Bescheid, wenn Sie etwas brauchen!", "zh": "我等一下要去超市——您需要買什麼儘管跟我說！" },
+    { "scene": "出遠門互助", "de": "Falls Sie im Urlaub sind, kann ich gern die Blumen gießen. Sagen Sie einfach Bescheid!", "zh": "如果您去度假，我可以幫忙澆花，隨時跟我說一聲就好！" },
+    { "scene": "常見搭配", "de": "jemandem Bescheid geben / sagen（通知某人）／Bescheid wissen（知情）", "zh": "注意：Bescheid 永遠大寫。" }
+  ],
+  "Schönen Tag noch und bis bald!": [
+    { "scene": "電梯道別", "de": "So, ich muss los zur U-Bahn. Schönen Tag noch und bis bald!", "zh": "好了，我得趕去搭地鐵了。祝您今天愉快，回頭見！" },
+    { "scene": "週末變化版", "de": "Machen Sie’s gut und ein schönes Wochenende!（週五下班或週六早晨用）", "zh": "週五或週末鄰居道別時最自然的說法。" },
+    { "scene": "語氣差異", "de": "對鄰居：Schönen Tag noch!（祝您還有愉快的一天）｜對熟人：Bis dann! / Mach’s gut!", "zh": "加上 noch 會讓語氣更親切自然。" }
+  ],
+  "Wie hat sich mein Kind in der Klasse eingelebt?": [
+    { "scene": "開學一個月後", "de": "Wir sind ja neu hier in München. Wie hat sich mein Kind in der Klasse eingelebt – findet es schon Anschluss?", "zh": "我們剛搬來慕尼黑，請問我的孩子在班上適應得如何——有交到朋友了嗎？" },
+    { "scene": "家長會提問", "de": "Zuhause erzählt es nicht so viel über die Schule. Wie erleben Sie mein Kind im Unterricht?", "zh": "孩子在家不太常提學校的事，請問您在課堂上觀察他表現如何？" },
+    { "scene": "實用詞彙", "de": "Anschluss finden（融入群體、交到朋友）／sich wohlfühlen（感到自在）", "zh": "和德國老師聊適應狀況最精準的詞。" }
+  ],
+  "Gibt es etwas, worauf wir zu Hause achten sollten?": [
+    { "scene": "問學習重點", "de": "Gibt es etwas, worauf wir zu Hause achten sollten, zum Beispiel beim Lesen oder bei den Hausaufgaben?", "zh": "有什麼是我們在家該特別注意的嗎，例如閱讀或寫功課方面？" },
+    { "scene": "配合學校", "de": "Wir möchten es nicht überfordern, aber gern gezielt unterstützen. Was würden Sie uns raten?", "zh": "我們不想給孩子太大壓力，但希望能有方向地協助，您會建議我們怎麼做？" },
+    { "scene": "文法提醒", "de": "achten auf + Akk.（注意…），疑問詞用 worauf（wo + r + auf）回指前面的 etwas。", "zh": "非常道地的 B1 關係代名詞句型。" }
+  ],
+  "Mein Kind ist heute krank und kann leider nicht kommen.": [
+    { "scene": "早上請假電話", "de": "Guten Morgen, hier spricht Chen. Mein Kind hat Fieber und kann heute leider nicht in die Schule kommen.", "zh": "早安，我是陳小姐／先生。我的孩子發燒了，今天很抱歉沒辦法去上學。" },
+    { "scene": "補充返校資訊", "de": "Ich melde mich morgen früh wieder, ob es schon wieder fit genug für den Unterricht ist.", "zh": "我明天早上會再跟您回報孩子是否已經恢復到可以上課。" },
+    { "scene": "實用詞彙", "de": "die Krankmeldung（請假通知）／das ärztliche Attest（醫生證明，通常請假超過三天需要）", "zh": "德國小學／幼兒園請假必備字彙。" }
+  ],
+  "Könnten wir einen Termin für ein Elterngespräch vereinbaren?": [
+    { "scene": "寫信約面談", "de": "Könnten wir nächste Woche einen Termin für ein kurzes Elterngespräch vereinbaren? Am liebsten wäre mir nachmittags ab 15 Uhr.", "zh": "我們下週可以約個時間做簡短的家長面談嗎？如果可以的話，下午三點以後最方便。" },
+    { "scene": "說明想談的事", "de": "Es geht mir vor allem darum, wie wir seine Deutschkenntnisse noch besser fördern können.", "zh": "我主要是想討論怎麼進一步加強他的德語能力。" },
+    { "scene": "常見搭配", "de": "einen Termin vereinbaren / abmachen（約時間）／einen Termin verschieben（改期）", "zh": "比 Termin machen 更正式禮貌的說法。" }
+  ],
+  "Ich habe den Elternbrief nicht ganz verstanden. Könnten Sie mir das kurz erklären?": [
+    { "scene": "校門口確認", "de": "Entschuldigung, ich habe den Elternbrief zum Ausflug nicht ganz verstanden: Müssen die Kinder ein eigenes Ticket mitbringen?", "zh": "不好意思，關於校外教學的家長信我沒完全看懂：孩子需要自己帶車票嗎？" },
+    { "scene": "不怕開口", "de": "Deutsch ist nicht meine Muttersprache – könnten Sie mir kurz sagen, bis wann ich das Formular abgeben muss?", "zh": "德語不是我的母語——可以請您簡單告訴我這張表格最晚什麼時候要交嗎？" },
+    { "scene": "實用詞彙", "de": "der Elternbrief（家長通知信）／die Einverständniserklärung（家長同意書）", "zh": "德國學校幾乎每週都會發的兩樣東西。" }
+  ],
+  "Vielen Dank für Ihre Geduld und Ihre Unterstützung.": [
+    { "scene": "面談收尾", "de": "Vielen Dank für Ihre Geduld und Ihre Unterstützung – das gibt uns als Familie wirklich viel Sicherheit.", "zh": "非常感謝您的耐心與支持——這讓我們一家人安心很多。" },
+    { "scene": "聯絡簿／Email 結尾", "de": "Ich danke Ihnen herzlich für Ihre Mühe und wünsche Ihnen ein schönes Wochenende!", "zh": "衷心感謝您的辛勞，祝您週末愉快！" },
+    { "scene": "語氣補充", "de": "對老師加上「für Ihre Mühe（感謝您的付出）」會讓對方覺得非常受尊重。", "zh": "書信與面談都適用的高分禮貌句。" }
+  ],
+  "Habt ihr Lust, dass sich die Kinder mal zum Spielen verabreden?": [
+    { "scene": "校門口邀約", "de": "Unsere beiden verstehen sich ja super! Habt ihr nächste Woche mal Lust, dass sich die Kinder zum Spielen verabreden?", "zh": "我們家跟你們家兩個孩子處得超好！下週有空讓他們約一天一起玩嗎？" },
+    { "scene": "具體提議", "de": "Wenn das Wetter mitspielt, könnten wir am Mittwoch nach der Schule zusammen auf den Spielplatz gehen.", "zh": "如果天氣不錯，我們週三放學後可以一起去遊戲場。" },
+    { "scene": "實用詞彙", "de": "die Spielverabredung（小孩約玩伴）／jemanden abholen（去接某人）", "zh": "德國爸媽群組最常見的詞：Spielverabredung。" }
+  ],
+  "Wollen wir uns duzen?": [
+    { "scene": "自然破冰", "de": "Wir sehen uns jetzt ja fast jeden Tag am Schultor – wollen wir uns einfach duzen? Ich bin übrigens Sarah.", "zh": "我們現在幾乎每天都在校門口見面——乾脆直接用 du 互稱吧？對了，我叫 Sarah。" },
+    { "scene": "對方提議時回應", "de": "Ja, sehr gern! Das macht das Ganze gleich viel unkomplizierter.", "zh": "好啊，很樂意！這樣講話輕鬆多了。" },
+    { "scene": "文化提醒", "de": "在德國，家長之間、運動社團或年輕同事常很快從 Sie 換成 du，提出的人通常不用感到壓力。", "zh": "主動說「Ich bin …」並微笑是最自然的切換方式。" }
+  ],
+  "Ich kann sie gern nach der Schule mitnehmen.": [
+    { "scene": "群組互助", "de": "Falls du heute länger arbeiten musst, sag Bescheid – ich kann sie gern nach der Schule mitnehmen und um fünf bringen.", "zh": "如果你今天得晚點下班跟我說一聲——我可以順便帶她回家，五點再送過去。" },
+    { "scene": "確認安全", "de": "Habt ihr einen Kindersitz im Auto, oder sollen wir zu Fuß gehen?", "zh": "你們車上有兒童安全座椅嗎，還是我們用走的？" },
+    { "scene": "實用詞彙", "de": "jemanden mitnehmen（順道帶上某人）／jemanden abholen（去接某人）", "zh": "在德國帶別人家小孩搭車一定要確認 Kindersitz（安全座椅）。" }
+  ],
+  "Wie macht ihr das mit den Hausaufgaben?": [
+    { "scene": "交流育兒經驗", "de": "Bei uns gibt es jeden Nachmittag erst mal Diskussionen. Wie macht ihr das mit den Hausaufgaben – direkt nach dem Essen?", "zh": "我們家每天下午寫功課都要先拉鋸一番。你們都是怎麼安排的——吃完飯馬上寫嗎？" },
+    { "scene": "繼續聊", "de": "Manchmal habe ich das Gefühl, ich helfe zu viel oder zu wenig – wie läuft das bei euch?", "zh": "有時候我覺得自己幫太多或幫太少——你們家情況怎麼樣？" },
+    { "scene": "萬用開話題", "de": "「Wie macht ihr das mit …?」可套用在手機使用時間、零用錢、睡覺時間等任何家長話題。", "zh": "超好用的日常閒聊開門磚。" }
+  ],
+  "Kommt ihr auch zum Schulfest?": [
+    { "scene": "揪團參加", "de": "Kommt ihr am Samstag auch zum Schulfest? Ich habe gehört, die dritte Klasse macht einen Kuchenstand.", "zh": "你們週六也會來學校園遊會嗎？我聽說三年級會擺蛋糕攤位。" },
+    { "scene": "問分工", "de": "Bringt ihr was fürs Buffet mit, oder übernehmt ihr eine Schicht beim Getränke-Stand?", "zh": "你們會帶東西去自助餐桌，還是有輪班顧飲料攤？" },
+    { "scene": "實用詞彙", "de": "eine Schicht übernehmen（輪班幫忙）／etwas fürs Buffet mitbringen（帶餐點分享）", "zh": "德國校園活動很常請家長認領 Schicht（時段）。" }
+  ],
+  "Hast du noch Zeit für einen Kaffee?": [
+    { "scene": "送完小孩後", "de": "Geschafft! Alle sind im Klassenzimmer. Hast du noch Zeit für einen kurzen Kaffee um die Ecke?", "zh": "搞定！小孩都進教室了。你還有時間去轉角喝杯咖啡嗎？" },
+    { "scene": "婉拒或改約", "de": "Heute muss ich leider direkt ins Meeting, aber am Freitag hätte ich nach dem Bringen frei!", "zh": "今天很可惜我得馬上開會，不過週五送完小孩後我有空！" },
+    { "scene": "語氣小技巧", "de": "加上「kurzen（短短的）」會讓對方沒有時間壓力，更容易答應。", "zh": "auf einen schnellen Kaffee（快速喝杯咖啡）。" }
+  ],
+  "Entschuldigung, ich war vor Ihnen dran.": [
+    { "scene": "結帳排隊", "de": "Entschuldigung, ich glaube, Sie haben mich übersehen – ich stand hier schon in der Schlange und war vor Ihnen dran.", "zh": "不好意思，您可能沒看到我——我已經在這裡排隊了，是我先來的。" },
+    { "scene": "語氣堅定", "de": "Das Band an der Kasse gehört noch zu meinem Einkauf, ich war vor Ihnen dran.", "zh": "收銀台輸送帶上這部分也是我買的，我排在您前面。" },
+    { "scene": "實用詞彙", "de": "dran sein（輪到某人）／sich vordrängeln（插隊）", "zh": "先假設對方「可能沒看到（übersehen）」再點出事實，既客氣又不退讓。" }
+  ],
+  "Bitte sprechen Sie nicht in diesem Ton mit mir.": [
+    { "scene": "劃清界線", "de": "Ich höre Ihnen gern zu, aber bitte sprechen Sie nicht in diesem Ton mit mir – sonst beende ich das Gespräch.", "zh": "我願意聽您說，但請不要用這種語氣跟我說話——否則我就結束這場對話。" },
+    { "scene": "保持冷靜", "de": "Laut zu werden hilft hier niemandem. Wir können das gern normal besprechen.", "zh": "大聲吼叫對誰都沒幫助，我們可以好好談。" },
+    { "scene": "語氣關鍵", "de": "放慢語速、音量平穩，比大聲回罵更有威懾力。", "zh": "常見詞：jemanden anschreien（對某人大吼）。" }
+  ],
+  "Das stimmt so nicht. Ich erkläre Ihnen gern, was passiert ist.": [
+    { "scene": "被誤會時", "de": "Das stimmt so nicht. Ich erkläre Ihnen gern ruhig, was passiert ist, bevor wir weiterstreiten.", "zh": "事情不是這樣。在我們繼續爭執之前，我很樂意冷靜向您說明發生了什麼。" },
+    { "scene": "請對方聽完", "de": "Lassen Sie mich bitte kurz ausreden, dann können Sie gern Ihre Sicht schildern.", "zh": "請先讓我把話說完，接著您也可以說您的看法。" },
+    { "scene": "實用動詞", "de": "jemanden ausreden lassen（讓某人把話說完）／aus meiner Sicht（從我的角度）", "zh": "衝突溝通裡非常保護自己的兩個表達。" }
+  ],
+  "Ich möchte das sachlich klären.": [
+    { "scene": "拉回正題", "de": "Persönliche Vorwürfe bringen uns nicht weiter. Ich möchte das sachlich klären und eine Lösung finden.", "zh": "人身指責沒有幫助，我想就事論事釐清這件事並找到解決辦法。" },
+    { "scene": "客服／公部門", "de": "Mir geht es nicht darum, wer schuld ist, sondern wie wir den Fehler jetzt korrigieren.", "zh": "我在意的不是誰的錯，而是現在怎麼把這個錯誤修正。" },
+    { "scene": "核心詞彙", "de": "sachlich（客觀的、不帶情緒的）／eine Lösung finden（找到解方）", "zh": "在德國職場與日常爭議中非常受尊重的態度。" }
+  ],
+  "Ich verstehe, dass Sie sich ärgern, aber ich habe nichts falsch gemacht.": [
+    { "scene": "先同理後設界線", "de": "Ich verstehe, dass Sie sich ärgern, weil es gerade stressig ist – aber ich habe hier nichts falsch gemacht.", "zh": "我理解現在情況很緊繃讓您很生氣——但我並沒有做錯任何事。" },
+    { "scene": "拒絕背黑鍋", "de": "Für die Verspätung kann ich leider nichts; bitte richten Sie Ihre Beschwerde an die zuständige Stelle.", "zh": "誤點真的不是我造成的，請您向負責單位反映。" },
+    { "scene": "溝通結構", "de": "先承認對方情緒（Ich verstehe, dass…）＋ aber 守住事實，不隨便道歉認錯。", "zh": "避免因過度客氣而讓對方以為你承認過失。" }
+  ],
+  "Bitte halten Sie Abstand.": [
+    { "scene": "街頭／車廂防身", "de": "Bitte halten Sie Abstand und fassen Sie mich nicht an!", "zh": "請保持距離，不要碰我！" },
+    { "scene": "讓周圍人注意", "de": "Treten Sie bitte einen Schritt zurück – ich fühle mich nicht wohl, wenn Sie mir so nahe kommen.", "zh": "請往後退一步——您靠這麼近讓我很不舒服。" },
+    { "scene": "高頻防身句", "de": "Lassen Sie mich in Ruhe!（別煩我／離我遠點！）／Fassen Sie mich nicht an!（別碰我！）", "zh": "刻意用較大音量讓旁人聽見，能有效嚇阻。" }
+  ],
+  "Wenn Sie so weitermachen, rufe ich die Polizei.": [
+    { "scene": "最後警告", "de": "Ich sage es Ihnen zum letzten Mal: Wenn Sie mich weiter verfolgen, rufe ich sofort die Polizei.", "zh": "我最後警告您一次：如果您再繼續跟著我，我馬上報警。" },
+    { "scene": "向旁人求助", "de": "Entschuldigung, könnten Sie mir kurz helfen und hier bleiben? Diese Person belästigt mich.", "zh": "不好意思，可以請您幫個忙留在這裡一下嗎？這個人正在騷擾我。" },
+    { "scene": "緊急電話", "de": "德國報警：110（Polizei）｜急救與消防：112（Notruf）", "zh": "說出要報警時，手中可以同時拿出手機準備撥號。" }
+  ]
+}
