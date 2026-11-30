@@ -1,0 +1,226 @@
+[
+  {
+    "id": "kommt-drauf-an",
+    "zh": "看情況吧",
+    "trap": {
+      "de": "Ich sehe die Situation.",
+      "why": "直譯「看情況」會變成字面上的「我看到這個情況」；德文習慣用「取決於…」的省略說法。"
+    },
+    "wrong": ["Es sieht nach Situation aus.", "Man schaut auf den Fall."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Das hängt ganz von den Umständen ab.", "zh": "這完全視情況而定。", "note": "正式會議或回答客戶時使用。" },
+      { "label": "朋友日常", "de": "Kommt drauf an.", "zh": "看情況囉。", "note": "最常用、最自然的口語省略句（完整為 Es kommt darauf an）。" },
+      { "label": "超口語／俚語", "de": "Kommt ganz drauf an, wie’s läuft.", "zh": "要看事情怎麼發展再說。", "note": "wie’s = wie es，朋友間聊天常這樣接。" }
+    ]
+  },
+  {
+    "id": "keinen-kopf",
+    "zh": "別放在心上／別想太多",
+    "trap": {
+      "de": "Leg es nicht auf dein Herz.",
+      "why": "德文不用「心（Herz）」來講別煩惱，而是說「別為此傷腦筋（Kopf）」。"
+    },
+    "wrong": ["Nimm es nicht ins Herz.", "Denk nicht zu viel auf dem Herzen."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Machen Sie sich darüber bitte keine Sorgen.", "zh": "請您不用為這件事擔心。", "note": "對長輩、客戶或同事（用 Sie）。" },
+      { "label": "朋友日常", "de": "Mach dir keinen Kopf!", "zh": "別想太多啦／別放在心上！", "note": "德國人安慰朋友最高頻的一句。" },
+      { "label": "超口語／俚語", "de": "Schwamm drüber, halb so wild!", "zh": "算了翻篇吧，沒那麼嚴重！", "note": "Schwamm drüber 字面「用海綿擦掉」，超道地口語。" }
+    ]
+  },
+  {
+    "id": "ich-bin-weg",
+    "zh": "我先閃了／先走一步",
+    "trap": {
+      "de": "Ich blitze zuerst weg.",
+      "why": "「閃」不能用閃電（blitzen）直譯，德文通常說「動身（auf den Weg machen）」或「開溜（abhauen）」。"
+    },
+    "wrong": ["Ich gehe einen Schritt vor.", "Ich scheine zuerst weg."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Ich verabschiede mich für heute. Schönen Abend noch!", "zh": "我今天就先告辭了，祝各位晚上愉快！", "note": "下班離開辦公室時對同事說。" },
+      { "label": "朋友日常", "de": "Ich mach mich mal auf den Weg.", "zh": "我差不多要動身先走囉。", "note": "聚會準備先離開時最自然的說法。" },
+      { "label": "超口語／俚語", "de": "So, ich bin dann mal weg – haut rein!", "zh": "好啦我先閃了——保重／再聊！", "note": "haut rein 是年輕人／熟人間道別的帥氣口語。" }
+    ]
+  },
+  {
+    "id": "versetzt",
+    "zh": "他放我鴿子",
+    "trap": {
+      "de": "Er hat mir eine Taube freigelassen.",
+      "why": "德文放鴿子跟鳥（Taube）完全無關！動詞是 jemanden versetzen（爽約）。"
+    },
+    "wrong": ["Er hat den Vogel wegfliegen lassen.", "Er gab mir eine Taube."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Er ist leider nicht zum vereinbarten Termin erschienen.", "zh": "他很遺憾沒有依約出席。", "note": "正式回報對方缺席時使用。" },
+      { "label": "朋友日常", "de": "Er hat mich einfach versetzt.", "zh": "他竟然直接放我鴿子。", "note": "最標準、人人都懂的「放鴿子」說法。" },
+      { "label": "超口語／俚語", "de": "Er hat mich eiskalt sitzen lassen!", "zh": "他超冷血地讓我乾等（放我鳥）！", "note": "jemanden sitzen lassen：讓某人乾坐著等，情緒更強烈。" }
+    ]
+  },
+  {
+    "id": "vermasselt",
+    "zh": "我搞砸了",
+    "trap": {
+      "de": "Ich habe es hochgemischt.",
+      "why": "不能直譯「攪和／搞砸」，德文常用 vermasseln（弄糟）或 verbocken（捅婁子）。"
+    },
+    "wrong": ["Ich habe es kaputt gemacht.", "Ich habe hoch und runter gemischt."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Da ist mir leider ein Fehler unterlaufen.", "zh": "很抱歉，我這裡出了一個失誤。", "note": "向主管或客戶承認失誤的得體說法。" },
+      { "label": "朋友日常", "de": "Mist, ich hab’s total vermasselt.", "zh": "糟了，我整個搞砸了。", "note": "hab’s = habe es；面試或考試失常時常說。" },
+      { "label": "超口語／俚語", "de": "Ich hab’s komplett in den Sand gesetzt!", "zh": "我徹底把事情搞砸進沙坑裡了！", "note": "etwas in den Sand setzen 是很生動的慣用語。" }
+    ]
+  },
+  {
+    "id": "fix-und-fertig",
+    "zh": "我累死了／快掛了",
+    "trap": {
+      "de": "Ich bin tot vor Müdigkeit.",
+      "why": "雖然說「müde」，但講「死」太直譯；德國人常用 erledigt 或 fix und fertig（精疲力竭）。"
+    },
+    "wrong": ["Ich sterbe wegen Schlaf.", "Ich bin gestorben müde."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Ich bin heute ehrlich gesagt ziemlich erschöpft.", "zh": "老實說我今天相當疲憊。", "note": "erschöpft 比 müde 更有份量、適合職場。" },
+      { "label": "朋友日常", "de": "Ich bin total erledigt heute.", "zh": "我今天真的累癱了。", "note": "下班或帶完小孩回家最常用。" },
+      { "label": "超口語／俚語", "de": "Ich bin komplett fix und fertig – ich fall gleich ins Bett.", "zh": "我徹底沒電了——馬上就要倒頭大睡。", "note": "也可以說 Ich bin völlig im Eimer（字面：在桶子裡＝累壞了）。" }
+    ]
+  },
+  {
+    "id": "mir-egal",
+    "zh": "隨便你／都可以啦",
+    "trap": {
+      "de": "Alles geht wie du willst.",
+      "why": "直譯容易顯得生硬甚至像翻譯腔；要看你是「配合對方」還是「真的沒差」。"
+    },
+    "wrong": ["Es ist zufällig für mich.", "Du kannst frei wählen für mich."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Ich richte mich da ganz nach Ihnen.", "zh": "這部分我完全配合您的安排。", "note": "非常有禮貌的「您決定就好」，不會顯得敷衍。" },
+      { "label": "朋友日常", "de": "Mir ist beides recht, such du aus!", "zh": "我兩個都可以，你選吧！", "note": "「Mir ist es recht」比「Mir egal」更友善。" },
+      { "label": "超口語／俚語", "de": "Mir total wurscht, mach einfach!", "zh": "我完全無所謂啦，你就看著辦！", "note": "wurscht（= Wurst 香腸）是超口語「沒差」，別對老闆說！" }
+    ]
+  },
+  {
+    "id": "sprachlos",
+    "zh": "太扯了吧／我超傻眼",
+    "trap": {
+      "de": "Meine Augen sind dumm geworden.",
+      "why": "德文沒有「傻眼」這個詞，通常用「講不出話（sprachlos）」或「這也太誇張了吧（Krass!）」。"
+    },
+    "wrong": ["Meine Augen sind überrascht.", "Es ist zu gezogen."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Das überrascht mich jetzt doch sehr – damit habe ich nicht gerechnet.", "zh": "這真的讓我很意外——我完全沒料到。", "note": "職場上委婉表達「太離譜／太驚訝」。" },
+      { "label": "朋友日常", "de": "Echt jetzt? Da fällt mir echt nichts mehr ein.", "zh": "真的假的？我真的不知道該說什麼了。", "note": "表達無言、傻眼最自然的長句。" },
+      { "label": "超口語／俚語", "de": "Krass! Das gibt’s doch gar nicht!", "zh": "太扯了吧！怎麼可能有這種事！", "note": "Krass! 是德國日常聽到大新聞或荒謬事的反射詞。" }
+    ]
+  },
+  {
+    "id": "nur-bahnhof",
+    "zh": "鴨子聽雷／完全聽不懂",
+    "trap": {
+      "de": "Eine Ente hört den Donner.",
+      "why": "德國人不懂鴨子跟雷的比喻，他們是用「我只聽懂火車站（Bahnhof）」來表示完全聽不懂！"
+    },
+    "wrong": ["Ich höre wie ein Vogel.", "Mein Kopf hat keinen Ton."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Entschuldigung, das ging mir etwas zu schnell. Könnten Sie das kurz wiederholen?", "zh": "不好意思，剛才對我來說有點太快，可以請您再說一次嗎？", "note": "會議或公部門聽不懂時的標準救命句。" },
+      { "label": "朋友日常", "de": "Tut mir leid, ich hab kein Wort verstanden.", "zh": "抱歉，我一個字都沒聽懂。", "note": "坦白直接、朋友之間常用。" },
+      { "label": "超口語／俚語", "de": "Ich versteh nur Bahnhof!", "zh": "我完全鴨子聽雷（只聽懂火車站）！", "note": "德國國民級慣用語，一講出來德國人會覺得你德文超道地。" }
+    ]
+  },
+  {
+    "id": "hat-sich-erledigt",
+    "zh": "算了啦／沒事了",
+    "trap": {
+      "de": "Rechne es ab!",
+      "why": "「算了」不能直譯成計算（rechnen），德文看情況用「就這樣吧（Lass gut sein）」或「已經解決了」。"
+    },
+    "wrong": ["Rechnen wir es weg.", "Es hat keine Sache mehr."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Vielen Dank, das Thema hat sich inzwischen erledigt.", "zh": "謝謝您，這件事已經處理好了（沒事了）。", "note": "回信告知問題已解決、不需對方再忙時用。" },
+      { "label": "朋友日常", "de": "Ach, lass gut sein – ist schon okay.", "zh": "唉算了啦——沒關係了。", "note": "不想再爭論或追究時最常用的安撫語。" },
+      { "label": "超口語／俚語", "de": "Vergiss es einfach, lohnt sich nicht!", "zh": "算了別提了，不值得！", "note": "對某人或某件事無奈放棄時說。" }
+    ]
+  },
+  {
+    "id": "passt-perfekt",
+    "zh": "剛剛好／完全沒問題",
+    "trap": {
+      "de": "Es ist gerade gut gut.",
+      "why": "中文疊字「剛剛好」在德文不用重複形容詞，而是用一個動詞「passt（合適／剛好）」搞定！"
+    },
+    "wrong": ["Es ist genau klein.", "Es hat kein Problem genau."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Der Termin passt mir sehr gut, vielen Dank.", "zh": "這個時間對我非常合適，謝謝您。", "note": "約時間時比「Das ist gut」更道地。" },
+      { "label": "朋友日常", "de": "Ja, passt perfekt!", "zh": "好，剛剛好！", "note": "約幾點見面、買東西找錢都超好用。" },
+      { "label": "超口語／俚語", "de": "Passt schon, läuft!", "zh": "行啦行啦，沒問題！", "note": "服務業或熟人確認事情 OK 時常簡短說 Passt!。" }
+    ]
+  },
+  {
+    "id": "fast-vergessen",
+    "zh": "我差點忘了",
+    "trap": {
+      "de": "Ich habe einen Unterschied vergessen.",
+      "why": "「差點」不是 Unterschied（差別），而是 fast（幾乎）或 um ein Haar（差一根頭髮）。"
+    },
+    "wrong": ["Ich bin fast ohne Erinnerung.", "Es fehlte wenig zum Vergessen."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Entschuldigen Sie, das hätte ich beinahe übersehen.", "zh": "不好意思，我差點漏掉這件事。", "note": "beinahe 是較書面、優雅的「差點」。" },
+      { "label": "朋友日常", "de": "Oh, das hätte ich fast vergessen!", "zh": "喔，我差點就忘了！", "note": "注意用第二虛擬式 hätte，語氣最自然。" },
+      { "label": "超口語／俚語", "de": "Ach du meine Güte – voll verpennt!", "zh": "我的天啊——我完全忘光／睡過頭了！", "note": "verpennen 字面「睡過頭」，口語也指忘記某事。" }
+    ]
+  },
+  {
+    "id": "kompliziert",
+    "zh": "他超難搞／很難相處",
+    "trap": {
+      "de": "Er ist super schwer zu machen.",
+      "why": "「難搞」不能用 schwer zu machen（很難製造），德文常用 anstrengend（很累人）或 schwierig。"
+    },
+    "wrong": ["Er ist hart zum Arbeiten.", "Man kann ihn schwer tun."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Die Zusammenarbeit mit ihm gestaltet sich leider etwas schwierig.", "zh": "和他共事恐怕比較具挑戰性（不太容易）。", "note": "職場超委婉的抱怨方式。" },
+      { "label": "朋友日常", "de": "Mit ihm ist es manchmal echt anstrengend.", "zh": "跟他相處有時候真的很累人（很難搞）。", "note": "anstrengend 形容人就是「讓人很費神、難搞」。" },
+      { "label": "超口語／俚語", "de": "Der Typ ist echt eine harte Nuss – total kompliziert!", "zh": "那傢伙真是個硬核桃——超難搞的！", "note": "eine harte Nuss：很難應付的人或棘手問題。" }
+    ]
+  },
+  {
+    "id": "verarsch-mich-nicht",
+    "zh": "別鬧了／少來這套",
+    "trap": {
+      "de": "Mach keinen Lärm mehr.",
+      "why": "中文「別鬧了」不是指聲音吵（Lärm），而是指「別開玩笑了」或「別耍我了」。"
+    },
+    "wrong": ["Spiel nicht laut!", "Mach keine Unruhe mit mir."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Das kann doch nicht Ihr Ernst sein, oder?", "zh": "您這不是認真的吧？", "note": "用反問語氣表達「別開這種玩笑了」。" },
+      { "label": "朋友日常", "de": "Ach komm, mach keinen Quatsch!", "zh": "拜託，別鬧了／別胡說了！", "note": "朋友間開玩笑時很安全的吐槽。" },
+      { "label": "超口語／俚語", "de": "Jetzt hör aber auf – willst du mich auf den Arm nehmen?", "zh": "別鬧了——你是在耍我嗎？", "note": "jemanden auf den Arm nehmen：拿某人開玩笑、逗某人。" }
+    ]
+  },
+  {
+    "id": "schoenen-feierabend",
+    "zh": "辛苦了（下班／忙完時）",
+    "trap": {
+      "de": "Du hast hart gearbeitet!",
+      "why": "德文沒有「辛苦了」這種萬用問候，下班道別是祝「下班愉快（Feierabend）」，或直接感謝對方的幫忙。"
+    },
+    "wrong": ["Es war bitter für dich.", "Du bist müde geworden."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Vielen Dank für Ihren Einsatz heute – schönen Feierabend!", "zh": "感謝您今天的付出——祝您下班愉快！", "note": "德語職場最對等的「辛苦了」。" },
+      { "label": "朋友日常", "de": "Endlich Feierabend! Ruh dich gut aus.", "zh": "終於下班了！好好休息一下。", "note": "德國人最愛的詞之一：Feierabend（下班後的自由時間）。" },
+      { "label": "超口語／俚語", "de": "Hast du dir echt verdient – jetzt erst mal Füße hoch!", "zh": "你真的忙夠久了（應得的）——現在先翹腳休息！", "note": "Füße hochlegen：把腳抬起來徹底放鬆。" }
+    ]
+  },
+  {
+    "id": "mal-sehen",
+    "zh": "順其自然吧／走一步算一步",
+    "trap": {
+      "de": "Folge der Natur!",
+      "why": "「順其自然」不是「跟隨大自然（Natur）」，德文會說「讓事情自己發展」或「到時候再看」。"
+    },
+    "wrong": ["Lass die Natur gehen.", "Wir gehen einen Schritt und rechnen."],
+    "tones": [
+      { "label": "職場／禮貌", "de": "Lassen Sie uns erst einmal abwarten, wie sich die Situation entwickelt.", "zh": "我們先觀察一下情況接下來的發展。", "note": "穩重、不急著下定論的專業說法。" },
+      { "label": "朋友日常", "de": "Lass es einfach auf dich zukommen!", "zh": "就順其自然吧，別預先擔心！", "note": "etwas auf sich zukommen lassen：泰然處之、順其自然。" },
+      { "label": "超口語／俚語", "de": "Mal schauen, was kommt – wird schon schiefgehen!", "zh": "到時候再看囉——船到橋頭自然直！", "note": "「Wird schon schiefgehen!」是德語反話幽默：別擔心，一定沒問題的！" }
+    ]
+  }
+]

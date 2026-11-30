@@ -48,6 +48,7 @@
     map: '<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M5 5l2 2"/><path d="M17 17l2 2"/><path d="M5 19l2-2"/><path d="M17 7l2-2"/>',
     cards: '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     play: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
   };
   const icon = (name, size = 24) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ''}</svg>`;
@@ -106,7 +107,7 @@
   }
 
   // ---------- data ----------
-  const DATA = { movies: { movies: [] }, life: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {}, richExamples: {} };
+  const DATA = { movies: { movies: [] }, life: [], slang: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {}, richExamples: {} };
   async function getJson(path, fallback) {
     try {
       const res = await fetch(path, { cache: 'no-cache' });
@@ -115,8 +116,9 @@
     } catch (err) { return fallback; }
   }
   async function loadData() {
-    const [life, test, drive, cards, friends, movies, news, dw, dwZh, richExamples] = await Promise.all([
+    const [life, slang, test, drive, cards, friends, movies, news, dw, dwZh, richExamples] = await Promise.all([
       getJson('content/life.json', DATA.life),
+      getJson('content/slang.json', DATA.slang),
       getJson('content/einbuergerung.json', DATA.test),
       getJson('content/fahrpruefung.json', DATA.drive),
       getJson('content/friends_cards.json', DATA.cards),
@@ -127,7 +129,7 @@
       getJson('content/dw_glossar_zh.json', DATA.dwZh),
       getJson('content/examples_rich.json', DATA.richExamples),
     ]);
-    Object.assign(DATA, { life, test, drive, cards, friends, movies, news, dw, dwZh, richExamples });
+    Object.assign(DATA, { life, slang, test, drive, cards, friends, movies, news, dw, dwZh, richExamples });
   }
 
   // ---------- per-render registry (keeps data out of HTML attributes) ----------
@@ -285,11 +287,13 @@
         <span class="grow"><span class="zone-name" lang="de">${esc(name)}</span>${today === href ? '<span class="tag today-tag">今日主題</span>' : ''}<br><span class="muted small">${esc(sub)}</span></span>
         <span class="count">${esc(count)}</span>
       </a>`;
+    const slangLearned = DATA.slang.filter((x) => S.cards[x.tones[1].de]).length;
+    const slangDone = DATA.slang.length > 0 && slangLearned >= DATA.slang.length;
     const life = DATA.life.map((z) => {
       const learned = z.phrases.filter((p) => S.cards[p[0]]).length;
       const done = z.phrases.length > 0 && learned >= z.phrases.length;
       return zone(`#/zone/${z.id}`, ZONE_ICONS[z.id] || 'home', z.de, `${z.zh} · ${z.tagline}`, `${learned} / ${z.phrases.length}`, done ? 'done' : '');
-    }).join('');
+    }).join('') + zone('#/slang', 'chat', 'Umgangssprache', '道地口語 · 直譯拆彈 × 三種場合語氣', `${slangLearned} / ${DATA.slang.length}`, slangDone ? 'done' : '');
     const watched = DATA.friends.episodes.filter((e) => S.watched[e.episode_id]).length;
     const friendsDone = DATA.friends.episodes.length > 0 && watched >= DATA.friends.episodes.length;
     const movieTotal = DATA.movies.movies.reduce((n, m) => n + m.chapters.length, 0);
@@ -357,6 +361,59 @@
       ${dwCard ? `<h2>每日影片新聞</h2><div class="stack">${dwCard}</div>` : ''}
       <div class="card night"><h3>${all ? '今天完成了' : '每步 10 XP，四步全完成再加 20 XP'}</h3>
       <p class="muted small">${all ? '明天見。地圖上的其他區域隨時可以再逛。' : '完成的步驟會打勾，進度只存在這支手機的瀏覽器裡。'}</p></div>`;
+  }
+
+  function slangView() {
+    const list = DATA.slang || [];
+    const tonesState = ui.slangTone || {};
+    const cards = list.map((item) => {
+      const idx = tonesState[item.id] !== undefined ? tonesState[item.id] : 1; // default: 朋友日常
+      const tone = item.tones[idx] || item.tones[0];
+      const examples = item.tones.map((t) => ({ scene: t.label, de: t.de, zh: t.zh }));
+      const added = !!S.cards[item.tones[1].de];
+      const regIdx = put({ de: tone.de, zh: tone.zh, src: '道地口語', examples, baseDe: item.tones[1].de, baseZh: item.zh });
+      const segs = item.tones.map((t, n) =>
+        `<button type="button" class="seg" data-act="slang-tone" data-id="${esc(item.id)}" data-n="${n}" aria-pressed="${n === idx}">${esc(t.label)}</button>`
+      ).join('');
+      return `<div class="card slang-card" data-no-auto-speech>
+        <div class="row"><strong class="grow slang-zh">${esc(item.zh)}</strong><span class="tag">${added ? '已加複習' : '口語切換'}</span></div>
+        <p class="slang-trap">⚠️ 別直譯：<span lang="de">${esc(item.trap.de)}</span></p>
+        <div class="segments" role="group" aria-label="切換語氣">${segs}</div>
+        <div class="slang-body">
+          <p class="phrase-example-de" lang="de">${esc(tone.de)}</p>
+          <p class="small">${esc(tone.zh)}</p>
+          ${tone.note ? `<p class="muted small">${esc(tone.note)}</p>` : ''}
+        </div>
+        <div class="phrase-tools">
+          <button type="button" class="btn ghost" data-act="say" data-i="${regIdx}">${icon('sound', 18)} 聽這句</button>
+          <button type="button" class="btn ghost" data-act="slang-add" data-i="${regIdx}" ${added ? 'disabled' : ''}>${added ? '已在複習卡裡' : '加入複習卡'}</button>
+          <button type="button" class="btn" data-act="coach" data-i="${regIdx}">分步對話練習</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `${header('Umgangssprache', '道地口語 · 直譯拆彈 × 三種場合語氣', '#/')}
+      <div class="btn-row">
+        <button class="btn" data-act="slang-quiz" data-n="8">直譯拆彈 8 題</button>
+        <button class="btn ghost" data-act="slang-quiz" data-n="${list.length}">全部 ${list.length} 題</button>
+      </div>
+      <div class="stack">${cards}</div>`;
+  }
+  function slangQuizItems(count) {
+    return shuffle(DATA.slang || []).slice(0, count).map((it) => {
+      const answer = it.tones[1].de;
+      const opts = shuffle([
+        { t: answer, ok: true },
+        { t: it.trap.de, ok: false },
+        ...(it.wrong || []).slice(0, 2).map((w) => ({ t: w, ok: false })),
+      ]);
+      return {
+        q: `想用德文說：「${it.zh}」`,
+        sub: '小心直譯地雷，選出德國人真正會講的道地說法',
+        optLang: 'de', noAutoSpeech: true, sayOnPick: true, reveal: answer,
+        why: `⚠️ 別直譯「${it.trap.de}」：${it.trap.why}`,
+        opts,
+      };
+    });
   }
 
   function zoneView(id) {
@@ -1268,6 +1325,7 @@
     else if (!seg.length) html = homeView();
     else if (seg[0] === 'heute') html = heuteView();
     else if (seg[0] === 'zone') html = zoneView(seg[1]);
+    else if (seg[0] === 'slang') html = slangView();
     else if (seg[0] === 'news') html = newsView();
     else if (seg[0] === 'friends') html = seg[1] ? episodeView(seg[1]) : friendsView();
     else if (seg[0] === 'movies') html = seg[2] ? movieSceneView(seg[1], seg[2]) : seg[1] ? movieView(seg[1]) : moviesView();
@@ -1560,6 +1618,22 @@
       addCard(item.de, item.zh, item.src, item.examples);
       markStep('scene');
       render();
+    },
+    'slang-tone'(el) {
+      ui.slangTone = ui.slangTone || {};
+      ui.slangTone[el.dataset.id] = Number(el.dataset.n);
+      render();
+    },
+    'slang-add'(el) {
+      const item = reg[el.dataset.i];
+      if (!item) return;
+      addCard(item.baseDe || item.de, item.baseZh || item.zh, item.src, item.examples);
+      markStep('scene');
+      render();
+    },
+    'slang-quiz'(el) {
+      const n = Number(el.dataset.n) || 8;
+      startQuiz('直譯地雷拆彈', slangQuizItems(n), '#/slang');
     },
     'dw-game'(el) {
       const ep = dwCurrent();

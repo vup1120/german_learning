@@ -72,6 +72,12 @@ def collect_texts(include_all_episodes: bool = False) -> list[str]:
             for card in ep.get("cards", []):
                 add(card[0])
 
+    slang_path = SITE_DIR / "content/slang.json"
+    if slang_path.exists():
+        for item in json.loads(slang_path.read_text(encoding="utf-8")):
+            for tone in item.get("tones", []):
+                add(tone.get("de"))
+
     movies_path = SITE_DIR / "data/movies.json"
     if movies_path.exists():
         movies_data = json.loads(movies_path.read_text(encoding="utf-8"))
