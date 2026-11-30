@@ -282,14 +282,22 @@
     const today = sceneRotation();
     const zone = (href, iconName, name, sub, count, extra = '') => `<a class="zone ${today === href ? 'today' : ''} ${extra}" href="${href}">
         <span class="node">${icon(iconName, 26)}</span>
-        <span class="grow"><span class="zone-name" lang="de">${esc(name)}</span><br><span class="muted small">${esc(sub)}${today === href ? ' · 今日主題' : ''}</span></span>
+        <span class="grow"><span class="zone-name" lang="de">${esc(name)}</span>${today === href ? '<span class="tag today-tag">今日主題</span>' : ''}<br><span class="muted small">${esc(sub)}</span></span>
         <span class="count">${esc(count)}</span>
       </a>`;
     const life = DATA.life.map((z) => {
       const learned = z.phrases.filter((p) => S.cards[p[0]]).length;
-      return zone(`#/zone/${z.id}`, ZONE_ICONS[z.id] || 'home', z.de, `${z.zh} · ${z.tagline}`, `${learned} / ${z.phrases.length}`);
+      const done = z.phrases.length > 0 && learned >= z.phrases.length;
+      return zone(`#/zone/${z.id}`, ZONE_ICONS[z.id] || 'home', z.de, `${z.zh} · ${z.tagline}`, `${learned} / ${z.phrases.length}`, done ? 'done' : '');
     }).join('');
     const watched = DATA.friends.episodes.filter((e) => S.watched[e.episode_id]).length;
+    const friendsDone = DATA.friends.episodes.length > 0 && watched >= DATA.friends.episodes.length;
+    const movieTotal = DATA.movies.movies.reduce((n, m) => n + m.chapters.length, 0);
+    const movieWatched = DATA.movies.movies.reduce((n, m) => n + m.chapters.filter((ch) => S.watched[ch.scene_id]).length, 0);
+    const movieDone = movieTotal > 0 && movieWatched >= movieTotal;
+    const dwLatest = (DATA.dw.episodes || [])[0];
+    const dwDone = !!(dwLatest && S.dw[dwLatest.id] && S.dw[dwLatest.id].done);
+    const newsDone = !!todayState().news;
     const nx = nextEpisode();
     return `<div class="row"><div class="grow"><h1 lang="de">Deutsch-Quest</h1><p class="muted small">等級 ${level} · 共 ${S.xp} XP</p></div>
         <span class="pill">連續 ${S.streak} 天</span></div>
@@ -299,12 +307,12 @@
       <div class="stack">${life}</div>
       <h2>支線與考試</h2>
       <div class="stack">
-        ${zone('#/dw', 'play', 'Kurz und leicht', `DW 每日 A2 影片新聞 · 逐字稿 · 複習遊戲${dwStreak() ? ` · 連續 ${dwStreak()} 天` : ''}`, dwHomeCount(), 'night')}
-        ${zone('#/friends', 'cup', 'Central Perk', `Friends 追劇 · 完整教案 ${Object.keys(DATA.friends.lessons || {}).length} 集`, `${watched} / ${DATA.friends.episodes.length || 236}`, 'night')}
-        ${zone('#/movies', 'cards', 'Filme · 電影學習', `電影字幕 · ${DATA.movies.movies.reduce((n, m) => n + m.chapters.length, 0)} 個場景教案`, `${DATA.movies.movies.length} 部電影`)}
-        ${zone('#/news', 'news', 'Nachrichten', '德國與慕尼黑每日新聞', '每日更新')}
-        ${zone('#/test', 'scale', 'Einbürgerungstest', '入籍考試 · 價值與憲政', S.best.test ? `最佳 ${S.best.test}` : `${DATA.test.questions.length} 題`)}
-        ${zone('#/fahren', 'car', 'Fahrprüfung', '路考 · 聽懂考官指令', S.best.drive ? `最佳 ${S.best.drive}` : '聽力練習')}
+        ${zone('#/dw', 'play', 'Kurz und leicht', `DW 每日 A2 影片新聞 · 逐字稿 · 複習遊戲${dwStreak() ? ` · 連續 ${dwStreak()} 天` : ''}`, dwHomeCount(), dwDone ? 'done' : '')}
+        ${zone('#/friends', 'cup', 'Central Perk', `Friends 追劇 · 完整教案 ${Object.keys(DATA.friends.lessons || {}).length} 集`, `${watched} / ${DATA.friends.episodes.length || 236}`, friendsDone ? 'done' : '')}
+        ${zone('#/movies', 'cards', 'Filme · 電影學習', `電影字幕 · ${movieTotal} 個場景教案`, `${DATA.movies.movies.length} 部電影`, movieDone ? 'done' : '')}
+        ${zone('#/news', 'news', 'Nachrichten', '德國與慕尼黑每日新聞', newsDone ? '今日已讀 ✓' : '每日更新', newsDone ? 'done' : '')}
+        ${zone('#/test', 'scale', 'Einbürgerungstest', '入籍考試 · 價值與憲政', S.best.test ? `最佳 ${S.best.test}` : `${DATA.test.questions.length} 題`, S.best.test ? 'done' : '')}
+        ${zone('#/fahren', 'car', 'Fahrprüfung', '路考 · 聽懂考官指令', S.best.drive ? `最佳 ${S.best.drive}` : '聽力練習', S.best.drive ? 'done' : '')}
       </div>`;
   }
 

@@ -88,16 +88,22 @@ p { margin: 0; }
   padding: 10px 14px 10px 10px; min-height: 76px;
 }
 .zone:hover { color: var(--ink); border-color: var(--primary); }
-.zone.today { border: 2px solid var(--primary); }
+.zone.today { border: 2px solid var(--accent); background: #FFFBF2; }
+.zone.today:hover { border-color: #E08710; }
 .zone.night { background: var(--night); border-color: var(--night); color: #FFFFFF; }
+.zone.night.today { border: 2px solid var(--accent); background: var(--night); }
 .zone.night .muted { color: var(--night-text); }
 .node {
   width: 52px; height: 52px; border-radius: 999px; flex: none;
   display: flex; align-items: center; justify-content: center;
   background: var(--soft); color: var(--ink);
 }
-.zone.today .node { background: var(--primary); color: #FFFFFF; }
+.zone.today .node { background: var(--accent); color: var(--ink); }
+.zone.done { background: #F2FBF6; border-color: var(--good); }
+.zone.done .node { background: var(--good-bg); color: var(--good); }
+.zone.done .count { color: var(--good); font-weight: 600; }
 .zone.night .node { background: var(--accent); color: var(--ink); border-radius: 14px; }
+.tag.today-tag { background: #FDE8C4; color: #7A4600; margin-left: 6px; vertical-align: middle; }
 .zone-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
 .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .zone.night .count { color: var(--night-text); }
