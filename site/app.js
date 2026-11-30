@@ -59,7 +59,7 @@
   const STEPS = ['review', 'news', 'scene', 'speak'];
   function load() {
     const blank = { xp: 0, streak: 0, lastDay: '', days: {}, cards: {}, watched: {}, best: {},
-      dw: {}, dwDays: {}, dwArtikel: false }; // dw: per-episode progress, dwDays: day -> episode completed
+      dw: {}, dwDays: {}, dwArtikel: false, cefr: { idx: 0, streak: 0 } }; // dw: per-episode progress, dwDays: day -> episode completed
     try {
       const raw = localStorage.getItem(STORE_KEY);
       return raw ? Object.assign(blank, JSON.parse(raw)) : blank;
@@ -99,6 +99,33 @@
   }
   const dueCards = () => Object.keys(S.cards).filter((de) => S.cards[de].due <= dayKey());
 
+  const CEFR_LEVELS = ['A2', 'B1.1', 'B1.2', 'B2.1', 'B2.2', 'C1.1'];
+  const CEFR_NEED = 3; // consecutive correct answers to advance
+  function cefrState() {
+    if (!S.cefr || typeof S.cefr.idx !== 'number') S.cefr = { idx: 0, streak: 0 };
+    S.cefr.idx = Math.max(0, Math.min(CEFR_LEVELS.length - 1, S.cefr.idx));
+    return S.cefr;
+  }
+  const cefrLevel = () => CEFR_LEVELS[cefrState().idx];
+  function recordLevelAttempt(ok) {
+    const c = cefrState();
+    if (!ok) {
+      c.streak = 0;
+      save();
+      return null;
+    }
+    if (c.idx >= CEFR_LEVELS.length - 1) return null;
+    c.streak = (c.streak || 0) + 1;
+    if (c.streak >= CEFR_NEED) {
+      c.idx += 1;
+      c.streak = 0;
+      save();
+      return CEFR_LEVELS[c.idx];
+    }
+    save();
+    return null;
+  }
+
   // ---------- speech ----------
   function say(text) {
     // The old implementation swallowed failures. The audio layer now reports
@@ -107,7 +134,7 @@
   }
 
   // ---------- data ----------
-  const DATA = { movies: { movies: [] }, life: [], slang: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {}, richExamples: {} };
+  const DATA = { movies: { movies: [] }, life: [], slang: [], adaptive: [], test: { questions: [], vocab: [] }, drive: { groups: [] }, cards: { episodes: {} }, friends: { episodes: [], lessons: {}, dialogues: {}, subtitled: [] }, news: { groups: [], updated: '' }, dw: { episodes: [], latest: '' }, dwZh: {}, richExamples: {} };
   async function getJson(path, fallback) {
     try {
       const res = await fetch(path, { cache: 'no-cache' });
@@ -116,9 +143,10 @@
     } catch (err) { return fallback; }
   }
   async function loadData() {
-    const [life, slang, test, drive, cards, friends, movies, news, dw, dwZh, richExamples] = await Promise.all([
+    const [life, slang, adaptive, test, drive, cards, friends, movies, news, dw, dwZh, richExamples] = await Promise.all([
       getJson('content/life.json', DATA.life),
       getJson('content/slang.json', DATA.slang),
+      getJson('content/adaptive_c1.json', DATA.adaptive),
       getJson('content/einbuergerung.json', DATA.test),
       getJson('content/fahrpruefung.json', DATA.drive),
       getJson('content/friends_cards.json', DATA.cards),
@@ -129,7 +157,7 @@
       getJson('content/dw_glossar_zh.json', DATA.dwZh),
       getJson('content/examples_rich.json', DATA.richExamples),
     ]);
-    Object.assign(DATA, { life, slang, test, drive, cards, friends, movies, news, dw, dwZh, richExamples });
+    Object.assign(DATA, { life, slang, adaptive, test, drive, cards, friends, movies, news, dw, dwZh, richExamples });
   }
 
   // ---------- per-render registry (keeps data out of HTML attributes) ----------
@@ -225,20 +253,44 @@
       <button class="btn warm" data-act="copy" data-i="${i}">${label}</button>
     </div>`;
   }
-  const TEACHER = 'Sprich nur Deutsch, in natürlichem Tempo, und unterbrich mich nicht mitten im Satz. Mein Niveau ist B1. Korrigiere mich erst am Ende: Nenne mir dann einen Grammatikfehler, eine natürlichere Formulierung und einen Tipp zur Aussprache.';
+  const teacherPrompt = () => `Sprich nur Deutsch, in natürlichem Tempo, und unterbrich mich nicht mitten im Satz. Mein aktuelles Niveau ist ${cefrLevel()}. Passe deine Fragen und deinen Wortschatz an dieses Niveau an. Korrigiere mich erst am Ende: Nenne mir dann einen Grammatikfehler, eine natürlichere Formulierung und einen Tipp zur Aussprache.`;
 
   // ---------- quiz engine ----------
-  function startQuiz(title, items, backHref, bestKey) {
-    ui.quiz = { title, items, i: 0, picked: null, score: 0, backHref, bestKey, done: false };
+  function startQuiz(title, items, backHref, bestKey, extra = {}) {
+    ui.quiz = Object.assign({ title, items, i: 0, picked: null, score: 0, backHref, bestKey, done: false, leveledTo: null }, extra);
     render();
     if (items[0] && items[0].say) say(items[0].say);
   }
+  function adaptivePickItem(used) {
+    const curIdx = cefrState().idx;
+    const pool = DATA.adaptive || [];
+    for (let d = 0; d < CEFR_LEVELS.length; d++) {
+      for (const idx of [curIdx + d, curIdx - d]) {
+        if (idx < 0 || idx >= CEFR_LEVELS.length) continue;
+        const lv = CEFR_LEVELS[idx];
+        const cands = shuffle(pool.filter((x) => x.level === lv && !used.has(x.q)));
+        if (cands.length) {
+          const x = cands[0];
+          used.add(x.q);
+          return {
+            q: x.q, qLang: 'de', sub: `${x.zh} · 難度 ${x.level}`, optLang: 'de',
+            noAutoSpeech: true, sayOnPick: true,
+            reveal: x.q.replace('____', x.opts[0]),
+            why: x.why,
+            opts: shuffle(x.opts.map((t, k) => ({ t, ok: k === 0 }))),
+          };
+        }
+      }
+    }
+    return null;
+  }
   function quizView() {
     const q = ui.quiz;
+    const total = q.total || q.items.length;
     if (q.done) {
       return `${header(q.title, '完成', q.backHref)}
-        <div class="card flash"><div class="flash-de">${q.score} / ${q.items.length}</div>
-        <p class="muted">答對一題得 2 XP</p></div>
+        <div class="card flash"><div class="flash-de">${q.score} / ${total}</div>
+        <p class="muted">目前程度：<strong>${cefrLevel()}</strong> · 答對一題得 2 XP</p></div>
         <button class="btn" data-act="quiz-exit">回到上一頁</button>`;
     }
     const it = q.items[q.i];
@@ -250,17 +302,18 @@
       return `<button class="${cls}" data-act="quiz-pick" data-k="${k}" ${answered ? 'disabled' : ''} ${it.optLang ? `lang="${it.optLang}"` : ''} ${it.noAutoSpeech ? 'data-no-auto-speech' : ''}>${esc(o.t)}</button>`;
     }).join('');
     const right = answered && it.opts[q.picked].ok;
-    return `${header(q.title, `第 ${q.i + 1} 題，共 ${q.items.length} 題`, q.backHref)}
+    return `${header(q.title, `第 ${q.i + 1} 題，共 ${total} 題 · ${cefrLevel()}`, q.backHref)}
       ${it.say ? `<button class="big-play" data-act="quiz-say" aria-label="再聽一次">${icon('sound', 40)}</button><p class="muted small" style="text-align:center">聽指令，選出意思。可以重複播放。</p>` : ''}
       ${it.q ? `<p class="quiz-q" ${it.qLang ? `lang="${it.qLang}"` : ''}>${esc(it.q)}</p>` : ''}
       ${it.sub ? `<p class="muted small">${esc(it.sub)}</p>` : ''}
       <div class="stack">${opts}</div>
       ${answered ? `<div class="card">
           <p class="verdict ${right ? 'good' : 'bad'}">${right ? '答對了' : '答錯了'}</p>
+          ${q.leveledTo ? `<p class="level-up">程度自動提升至 ${esc(q.leveledTo)}！後續題目將提高難度。</p>` : ''}
           ${it.reveal ? `<p lang="de"><strong>${esc(it.reveal)}</strong></p>` : ''}
           ${it.why ? `<p>${esc(it.why)}</p>` : ''}
         </div>
-        <button class="btn" data-act="quiz-next">${q.i + 1 < q.items.length ? '下一題' : '看結果'}</button>` : ''}`;
+        <button class="btn" data-act="quiz-next">${q.i + 1 < total ? '下一題' : '看結果'}</button>` : ''}`;
   }
 
   // ---------- screens ----------
@@ -303,10 +356,14 @@
     const dwDone = !!(dwLatest && S.dw[dwLatest.id] && S.dw[dwLatest.id].done);
     const newsDone = !!todayState().news;
     const nx = nextEpisode();
-    return `<div class="row"><div class="grow"><h1 lang="de">Deutsch-Quest</h1><p class="muted small">等級 ${level} · 共 ${S.xp} XP</p></div>
+    const c = cefrState();
+    const nextLv = c.idx < CEFR_LEVELS.length - 1 ? CEFR_LEVELS[c.idx + 1] : '';
+    const lvHint = nextLv ? `再連對 ${CEFR_NEED - (c.streak || 0)} 題升至 ${nextLv}` : '已達最高難度 C1.1';
+    return `<div class="row"><div class="grow"><h1 lang="de">Deutsch-Quest</h1><p class="muted small">等級 ${level} · 共 ${S.xp} XP · 難度 ${cefrLevel()}</p></div>
         <span class="pill">連續 ${S.streak} 天</span></div>
       <div class="xp"><div class="xp-track"><div class="xp-fill" style="width:${Math.max(4, inLevel)}%"></div></div><span class="muted small">${inLevel} / 100</span></div>
       <a class="btn" href="#/heute">開始今天的任務 · 約 15 分鐘</a>
+      <button type="button" class="btn ghost" data-act="adaptive-quiz">自適應進階挑戰 · ${cefrLevel()} → C1.1（${lvHint}）</button>
       <h2>生活地圖</h2>
       <div class="stack">${life}</div>
       <h2>支線與考試</h2>
@@ -366,8 +423,9 @@
   function slangView() {
     const list = DATA.slang || [];
     const tonesState = ui.slangTone || {};
+    const defaultTone = cefrState().idx >= 3 ? 2 : 1;
     const cards = list.map((item) => {
-      const idx = tonesState[item.id] !== undefined ? tonesState[item.id] : 1; // default: 朋友日常
+      const idx = tonesState[item.id] !== undefined ? tonesState[item.id] : defaultTone;
       const tone = item.tones[idx] || item.tones[0];
       const examples = item.tones.map((t) => ({ scene: t.label, de: t.de, zh: t.zh }));
       const added = !!S.cards[item.tones[1].de];
@@ -399,8 +457,9 @@
       <div class="stack">${cards}</div>`;
   }
   function slangQuizItems(count) {
+    const toneIdx = cefrState().idx >= 3 ? 2 : 1;
     return shuffle(DATA.slang || []).slice(0, count).map((it) => {
-      const answer = it.tones[1].de;
+      const answer = (it.tones[toneIdx] || it.tones[1]).de;
       const opts = shuffle([
         { t: answer, ok: true },
         { t: it.trap.de, ok: false },
@@ -408,7 +467,7 @@
       ]);
       return {
         q: `想用德文說：「${it.zh}」`,
-        sub: '小心直譯地雷，選出德國人真正會講的道地說法',
+        sub: cefrState().idx >= 3 ? '進階口語／俚語模式：選出最道地、不踩直譯地雷的說法' : '小心直譯地雷，選出德國人真正會講的道地說法',
         optLang: 'de', noAutoSpeech: true, sayOnPick: true, reveal: answer,
         why: `⚠️ 別直譯「${it.trap.de}」：${it.trap.why}`,
         opts,
@@ -419,7 +478,7 @@
   function zoneView(id) {
     const z = DATA.life.find((x) => x.id === id);
     if (!z) return notFound();
-    const prompt = `Wir machen ein Rollenspiel. Du bist ${z.role_de}. Beginne das Gespräch und reagiere natürlich auf das, was ich sage.\n\nIch möchte diese Sätze üben. Schaffe Situationen, in denen ich sie benutzen kann:\n${z.phrases.map((p) => `- ${p[0]}`).join('\n')}\n\n${TEACHER}`;
+    const prompt = `Wir machen ein Rollenspiel. Du bist ${z.role_de}. Beginne das Gespräch und reagiere natürlich auf das, was ich sage.\n\nIch möchte diese Sätze üben. Schaffe Situationen, in denen ich sie benutzen kann:\n${z.phrases.map((p) => `- ${p[0]}`).join('\n')}\n\n${teacherPrompt()}`;
     return `${header(z.de, `${z.zh} · ${z.tagline}`, '#/')}
       <button class="btn ghost" data-act="zone-quiz" data-id="${esc(z.id)}">聽力小測驗 · ${Math.min(5, z.phrases.length)} 題</button>
       <div class="stack">${z.phrases.map((p) => phraseCard(p[0], p[1], p[2], z.zh)).join('')}</div>
@@ -443,7 +502,7 @@
     const body = groups.map((g) => {
       const items = g.items.map((it) => {
         const s = put({ de: it.title });
-        const prompt = `Ich habe heute diese Nachricht gelesen: „${it.title}“${it.teaser ? ` – ${it.teaser}` : ''} (Quelle: ${it.source}).\n\nErkläre mir die Nachricht zuerst kurz in einfachem Deutsch und nenne fünf wichtige Wörter daraus. Frage mich danach nach meiner Meinung und stelle zwei Nachfragen.\n\n${TEACHER}`;
+        const prompt = `Ich habe heute diese Nachricht gelesen: „${it.title}“${it.teaser ? ` – ${it.teaser}` : ''} (Quelle: ${it.source}).\n\nErkläre mir die Nachricht zuerst kurz in einfachem Deutsch und nenne fünf wichtige Wörter daraus. Frage mich danach nach meiner Meinung und stelle zwei Nachfragen.\n\n${teacherPrompt()}`;
         const p = put({ text: prompt });
         const when = it.published ? new Date(it.published).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) : '';
         const copied = ui.copied === p;
@@ -520,7 +579,7 @@
       ? lesson.discussion.map((q) => [q.question_de, q.question_zh, q.level])
       : (e.discussion_de ? [[e.discussion_de, e.discussion_zh, '']] : []);
     const phrases = extra ? extra.cards : [];
-    const prompt = `Du bist meine Deutschlehrerin. Wir sprechen über „Friends“, Staffel ${e.season}, Folge ${e.episode} („${e.title_de}“), die ich gerade auf Deutsch gesehen habe.\n\nBitte mich zuerst, die Folge in drei bis fünf Sätzen nachzuerzählen. Stelle mir danach diese Fragen, immer nur eine auf einmal, mit je einer kurzen Nachfrage:\n${questions.map((q, n) => `${n + 1}. ${q[0]}`).join('\n')}\n\nIch möchte diese Wörter und Sätze aktiv benutzen:\n${vocab.map((v) => `- ${v.de}`).concat(phrases.map((p) => `- ${p[0]}`)).join('\n')}\n\n${TEACHER}`;
+    const prompt = `Du bist meine Deutschlehrerin. Wir sprechen über „Friends“, Staffel ${e.season}, Folge ${e.episode} („${e.title_de}“), die ich gerade auf Deutsch gesehen habe.\n\nBitte mich zuerst, die Folge in drei bis fünf Sätzen nachzuerzählen. Stelle mir danach diese Fragen, immer nur eine auf einmal, mit je einer kurzen Nachfrage:\n${questions.map((q, n) => `${n + 1}. ${q[0]}`).join('\n')}\n\nIch möchte diese Wörter und Sätze aktiv benutzen:\n${vocab.map((v) => `- ${v.de}`).concat(phrases.map((p) => `- ${p[0]}`)).join('\n')}\n\n${teacherPrompt()}`;
 
     const parts = [];
     parts.push(header(`${id} · ${e.title_de}`, `${e.title_en || ''}${e.suggested_level ? ` · ${e.suggested_level}` : ''}`, '#/friends'));
@@ -603,7 +662,7 @@
       ', Szene ' + ch.title_de + '. Bitte mich, die Szene in drei bis fünf eigenen Sätzen nachzuerzählen. ' +
       'Stelle mir dann eine Frage nach der anderen:\n' +
       ch.discussion.map((q, i) => (i + 1) + '. ' + q.question_de).join('\n') +
-      '\nHilf mir, diese Wörter zu benutzen:\n' + ch.vocabulary.map((v) => '- ' + v.de).join('\n') + '\n' + TEACHER;
+      '\nHilf mir, diese Wörter zu benutzen:\n' + ch.vocabulary.map((v) => '- ' + v.de).join('\n') + '\n' + teacherPrompt();
     const result = [];
     result.push(header(ch.title_de, ch.title_zh + ' · ' + movieTime(ch.source_start_ms) + '–' + movieTime(ch.source_end_ms),
       '#/movies/' + encodeURIComponent(id)));
@@ -643,7 +702,7 @@
 
   function testView() {
     const t = DATA.test;
-    const prompt = `Du bist Sachbearbeiterin in der Einbürgerungsbehörde und führst mit mir ein freundliches Gespräch über die Werte des Grundgesetzes. Stelle mir nacheinander diese Fragen, immer nur eine auf einmal, und frage nach, wenn meine Antwort zu kurz ist:\n1. Was bedeutet Demokratie für Sie?\n2. Was verstehen Sie unter einem Rechtsstaat?\n3. Was bedeutet Gleichberechtigung von Mann und Frau im Alltag?\n4. Warum ist die Meinungsfreiheit wichtig, und wo hat sie Grenzen?\n5. Was bedeutet Religionsfreiheit?\n6. Was würden Sie tun, wenn jemand in Ihrer Umgebung diskriminiert wird?\n\n${TEACHER}`;
+    const prompt = `Du bist Sachbearbeiterin in der Einbürgerungsbehörde und führst mit mir ein freundliches Gespräch über die Werte des Grundgesetzes. Stelle mir nacheinander diese Fragen, immer nur eine auf einmal, und frage nach, wenn meine Antwort zu kurz ist:\n1. Was bedeutet Demokratie für Sie?\n2. Was verstehen Sie unter einem Rechtsstaat?\n3. Was bedeutet Gleichberechtigung von Mann und Frau im Alltag?\n4. Warum ist die Meinungsfreiheit wichtig, und wo hat sie Grenzen?\n5. Was bedeutet Religionsfreiheit?\n6. Was würden Sie tun, wenn jemand in Ihrer Umgebung diskriminiert wird?\n\n${teacherPrompt()}`;
     return `${header('Einbürgerungstest', '入籍考試 · 德國價值與憲政體制', '#/')}
       <div class="card"><p class="small">${esc(t.notice_zh || '')}</p>
         <p class="small muted">正式考試：33 題四選一、60 分鐘、答對 17 題通過，其中 3 題是居住邦（巴伐利亞）的題目。</p>
@@ -670,7 +729,7 @@
 
   function driveView() {
     const d = DATA.drive;
-    const prompt = `Wir üben die praktische Fahrprüfung. Du bist der Fahrprüfer. Gib mir nacheinander typische Anweisungen aus der Prüfung (Abfahrtskontrolle, Abbiegen, Einparken, Autobahn, Gefahrenbremsung), immer nur eine auf einmal. Ich wiederhole die Anweisung mit eigenen Worten und sage, was ich tue. Wenn ich etwas falsch verstehe, erkläre es mir kurz und einfach. Stelle mir zwischendurch auch zwei technische Fragen zum Fahrzeug.\n\n${TEACHER}`;
+    const prompt = `Wir üben die praktische Fahrprüfung. Du bist der Fahrprüfer. Gib mir nacheinander typische Anweisungen aus der Prüfung (Abfahrtskontrolle, Abbiegen, Einparken, Autobahn, Gefahrenbremsung), immer nur eine auf einmal. Ich wiederhole die Anweisung mit eigenen Worten und sage, was ich tue. Wenn ich etwas falsch verstehe, erkläre es mir kurz und einfach. Stelle mir zwischendurch auch zwei technische Fragen zum Fahrzeug.\n\n${teacherPrompt()}`;
     return `${header('Fahrprüfung', '路考 · 聽懂考官指令', '#/')}
       <div class="card"><p class="small">${esc(d.notice_zh || '')}</p></div>
       <div class="btn-row">
@@ -772,6 +831,11 @@
   }
   function coachFollowup(c) {
     const s = COACH_SCENES[c.scene || 0];
+    if (cefrState().idx >= 3) {
+      return /\b(weil|obwohl|denn|deshalb|darum)\b/i.test(c.reply1 || '')
+        ? 'Welche Vor- und Nachteile siehst du dabei langfristig?'
+        : 'Wie würdest du ein mögliches Gegenargument entkräften?';
+    }
     return /\b(weil|denn|deshalb|darum)\b/i.test(c.reply1 || '') ? s.followReason : s.follow;
   }
   function coachView() {
@@ -842,7 +906,7 @@
       const prompt = 'Wir üben Deutsch. Mein Wort ist: ' + c.de + '. Meine Antworten waren:\n1. ' +
         (c.reply1 || '') + '\n2. ' + (c.reply2 || '') +
         '\nBitte korrigiere meine Antworten, gib mir zwei natürlichere Formulierungen und führe das Gespräch weiter. ' +
-        TEACHER;
+        teacherPrompt();
       blocks.push('<h2>5. 完成！回顧對話</h2><div class="card"><p class="muted small">例句</p>' +
         '<p lang="de">' + esc(example.de) + '</p><p class="muted small">你的第一句</p>' +
         '<p lang="de">' + esc(c.reply1 || '') + '</p><p class="muted small">你的第二句</p>' +
@@ -1079,7 +1143,7 @@
       ? '<button class="btn ghost" data-act="dw-unmark" data-key="text">✓ 逐字稿已讀 · 點一下取消</button>'
       : '<button class="btn" data-act="dw-mark" data-key="text">逐字稿讀完了 · +10 XP</button>');
     out.push('<button class="btn warm" data-act="dw-tab" data-tab="games">去玩今天的複習遊戲</button>');
-    const prompt = `Ich habe heute die DW-Videonachrichten „Kurz und leicht“ vom ${ep.date.split('-').reverse().join('.')} gesehen.${ep.headlines.length ? ` Die Themen waren:\n${ep.headlines.map((h) => `- ${h}`).join('\n')}` : ''}\n\nBitte frage mich zuerst, was ich verstanden habe, und lass mich jede Nachricht in zwei, drei Sätzen nacherzählen. Stelle danach zu jedem Thema eine Meinungsfrage. Ich möchte diese Wörter benutzen:\n${ep.glossary.map((g) => `- ${dwCleanTerm(g.term)}`).join('\n')}\n\n${TEACHER}`;
+    const prompt = `Ich habe heute die DW-Videonachrichten „Kurz und leicht“ vom ${ep.date.split('-').reverse().join('.')} gesehen.${ep.headlines.length ? ` Die Themen waren:\n${ep.headlines.map((h) => `- ${h}`).join('\n')}` : ''}\n\nBitte frage mich zuerst, was ich verstanden habe, und lass mich jede Nachricht in zwei, drei Sätzen nacherzählen. Stelle danach zu jedem Thema eine Meinungsfrage. Ich möchte diese Wörter benutzen:\n${ep.glossary.map((g) => `- ${dwCleanTerm(g.term)}`).join('\n')}\n\n${teacherPrompt()}`;
     out.push(promptCard('口說任務 · 和 ChatGPT 聊今天的新聞', '複製提示詞，貼進 ChatGPT 後切到語音模式。', prompt));
     return out;
   }
@@ -1533,27 +1597,41 @@
       const n = Number(el.dataset.n);
       startQuiz('Fahrprüfung · 聽指令', listenItems(pairs, n), '#/fahren', n >= 15 ? 'drive' : '');
     },
+    'adaptive-quiz'() {
+      const used = new Set();
+      const first = adaptivePickItem(used);
+      if (!first) return;
+      startQuiz('自適應進階挑戰', [first], '#/', '', { adaptive: true, total: 8, used });
+    },
     'quiz-say'() { say(ui.quiz.items[ui.quiz.i].say); },
     'quiz-pick'(el) {
       const q = ui.quiz;
       if (q.picked !== null) return;
       q.picked = Number(el.dataset.k);
       const item = q.items[q.i];
-      if (item.opts[q.picked].ok) { q.score += 1; addXp(2); }
+      const ok = !!item.opts[q.picked].ok;
+      if (ok) { q.score += 1; addXp(2); }
+      q.leveledTo = recordLevelAttempt(ok);
       render();
       if (item.sayOnPick && item.reveal) say(item.reveal);
     },
     'quiz-next'() {
       const q = ui.quiz;
-      if (q.i + 1 < q.items.length) {
-        q.i += 1; q.picked = null; render(); window.scrollTo(0, 0);
+      const total = q.total || q.items.length;
+      if (q.i + 1 < total) {
+        if (q.adaptive && q.i + 1 >= q.items.length) {
+          const nextIt = adaptivePickItem(q.used);
+          if (nextIt) q.items.push(nextIt);
+          else { q.done = true; markStep('scene'); render(); window.scrollTo(0, 0); return; }
+        }
+        q.i += 1; q.picked = null; q.leveledTo = null; render(); window.scrollTo(0, 0);
         if (q.items[q.i].say) say(q.items[q.i].say);
       } else {
         q.done = true;
         markStep('scene');
         if (q.bestKey) {
           const prev = parseInt(S.best[q.bestKey], 10) || 0;
-          if (q.score >= prev) { S.best[q.bestKey] = `${q.score}/${q.items.length}`; save(); }
+          if (q.score >= prev) { S.best[q.bestKey] = `${q.score}/${total}`; save(); }
         }
         render(); window.scrollTo(0, 0);
       }
@@ -1574,8 +1652,10 @@
         c.box = Math.min(c.box + 1, INTERVALS.length - 1);
         c.due = addDays(INTERVALS[c.box]);
         addXp(2);
+        recordLevelAttempt(true);
       } else {
         c.box = 0; c.due = dayKey();
+        recordLevelAttempt(false);
         if (!ui.again[de]) { ui.again[de] = true; ui.queue.push(de); } // one more try this session
       }
       ui.reviewed += 1; ui.shown = false; ui.artikelPicked = null; save(); render();
@@ -1666,8 +1746,8 @@
     'dw-match-def'(el) {
       const g = ui.dwGame;
       if (!g.sel) { g.flash = { hint: true }; render(); return; }
-      if (g.sel === el.dataset.id) { g.matched[g.sel] = true; g.score += 1; addXp(2); g.flash = null; }
-      else { g.wrong += 1; g.flash = { def: el.dataset.id }; }
+      if (g.sel === el.dataset.id) { g.matched[g.sel] = true; g.score += 1; addXp(2); g.flash = null; recordLevelAttempt(true); }
+      else { g.wrong += 1; g.flash = { def: el.dataset.id }; recordLevelAttempt(false); }
       const ep = dwCurrent();
       if (ep) {
         dwState(ep.id).matchProgress = { matched: Object.assign({}, g.matched), wrong: g.wrong };
@@ -1693,6 +1773,7 @@
       g.typed = false;
       g.correct = g.picked.toLowerCase() === it.answer.toLowerCase();
       if (g.correct) { g.score += 1; addXp(2); }
+      recordLevelAttempt(g.correct);
       render();
       say(it.before + it.answer + it.after);
     },
@@ -1727,7 +1808,8 @@
       const g = ui.dwGame;
       if (g.picked !== null) return;
       g.picked = el.dataset.v === '1';
-      if (g.picked === g.items[g.i].truth) { g.score += 1; addXp(2); }
+      if (g.picked === g.items[g.i].truth) { g.score += 1; addXp(2); recordLevelAttempt(true); }
+      else { recordLevelAttempt(false); }
       render();
     },
   };

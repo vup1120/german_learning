@@ -188,6 +188,10 @@ p { margin: 0; }
 .verdict { font-weight: 600; }
 .verdict.good { color: var(--good); }
 .verdict.bad { color: var(--bad); }
+.level-up {
+  background: var(--good-bg); color: var(--good); font-weight: 600; font-size: 14px;
+  padding: 8px 12px; border-radius: 10px;
+}
 .big-play {
   width: 96px; height: 96px; border-radius: 999px; border: 0; align-self: center;
   background: var(--primary); color: #FFFFFF; display: flex; align-items: center; justify-content: center;

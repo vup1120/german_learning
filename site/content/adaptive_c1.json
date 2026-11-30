@@ -1,0 +1,170 @@
+[
+  {
+    "level": "A2",
+    "q": "Ich bleibe heute zu Hause, ____ es draußen stark regnet.",
+    "zh": "我今天待在家，因為外面下大雨。",
+    "opts": ["weil", "obwohl", "damit", "trotzdem"],
+    "why": "weil 引導原因從句，動詞（regnet）放句尾。"
+  },
+  {
+    "level": "A2",
+    "q": "Kannst du mir sagen, ____ der nächste Bus fährt?",
+    "zh": "你可以告訴我下一班公車幾點開嗎？",
+    "opts": ["wann", "wenn", "als", "obwohl"],
+    "why": "間接問句詢問時間點用 wann（動詞 fährt 放句尾）。"
+  },
+  {
+    "level": "A2",
+    "q": "Am Wochenende treffen wir ____ im Park.",
+    "zh": "週末我們在公園碰面。",
+    "opts": ["uns", "euch", "sich", "mir"],
+    "why": "wir 的反身代名詞是 uns（sich treffen）。"
+  },
+  {
+    "level": "A2",
+    "q": "Sie hat das Buch gestern ____.",
+    "zh": "她昨天買了這本書。",
+    "opts": ["gekauft", "kaufen", "gekaufen", "kaufte"],
+    "why": "現在完成式（Perfekt）：hat + 第三分詞 gekauft。"
+  },
+  {
+    "level": "B1.1",
+    "q": "____ er sehr müde war, hat er das Projekt noch fertig gemacht.",
+    "zh": "雖然他很累，他還是把專案做完了。",
+    "opts": ["Obwohl", "Weil", "Damit", "Deshalb"],
+    "why": "obwohl（雖然）引導讓步從句，表達與預期相反的結果。"
+  },
+  {
+    "level": "B1.1",
+    "q": "Wenn ich mehr Zeit ____, würde ich öfter Deutsch lesen.",
+    "zh": "如果我有更多時間，我就會更常讀德文。",
+    "opts": ["hätte", "habe", "hatte", "werde"],
+    "why": "非真實假設（Konjunktiv II）：haben 的第二虛擬式為 hätte。"
+  },
+  {
+    "level": "B1.1",
+    "q": "Das ist die Kollegin, ____ ich gestern das Dokument geschickt habe.",
+    "zh": "這就是我昨天把文件寄給她的那位同事。",
+    "opts": ["der", "die", "den", "dessen"],
+    "why": "jemandem etwas schicken 需用 Dativ，陰性單數（die Kollegin）的 Dativ 關係代名詞為 der。"
+  },
+  {
+    "level": "B1.1",
+    "q": "Wir lernen jeden Tag, ____ wir im Alltag sicherer sprechen können.",
+    "zh": "我們每天學習，好讓我們在日常生活中能說得更自信。",
+    "opts": ["damit", "um", "obwohl", "falls"],
+    "why": "不同或相同主詞的目的從句（有完整動詞）用 damit。"
+  },
+  {
+    "level": "B1.2",
+    "q": "____ länger man in Deutschland lebt, ____ leichter versteht man die Umgangssprache.",
+    "zh": "在德國住得越久，就越容易聽懂日常口語。",
+    "opts": ["Je … desto", "Zwar … aber", "Weder … noch", "Sowohl … als auch"],
+    "why": "「越…越…」固定成對連接詞：Je + 比較級（從句尾動詞）, desto + 比較級（動詞第二位）。"
+  },
+  {
+    "level": "B1.2",
+    "q": "Die Straße ____ nächste Woche wegen Bauarbeiten gesperrt.",
+    "zh": "這條路下週因施工將會被封閉。",
+    "opts": ["wird", "wurde", "hat", "ist geworden"],
+    "why": "未來或現在進行中的過程被動態（Vorgangspassiv）：werden + Partizip II。"
+  },
+  {
+    "level": "B1.2",
+    "q": "Er tut so, ____ ob er alles genau wüsste.",
+    "zh": "他表現得好像什麼都知道一樣。",
+    "opts": ["als", "wie", "wenn", "dass"],
+    "why": "「好像…」固定搭配 als ob + Konjunktiv II（wüsste）。"
+  },
+  {
+    "level": "B1.2",
+    "q": "____ des schlechten Wetters fand das Konzert draußen statt.",
+    "zh": "儘管天氣不好，這場音樂會還是照常在戶外舉行。",
+    "opts": ["Trotz", "Wegen", "Obwohl", "Während"],
+    "why": "trotz（儘管）是接 Genitiv 的介系詞；obwohl 後面要接完整子句，不能直接接名詞。"
+  },
+  {
+    "level": "B2.1",
+    "q": "Wir müssen eine klare Entscheidung ____, bevor wir den Vertrag unterschreiben.",
+    "zh": "在簽約之前，我們必須做出明確的決定。",
+    "opts": ["treffen", "machen", "tun", "geben"],
+    "why": "名詞動詞搭配（Nomen-Verb-Verbindung）：eine Entscheidung treffen（做決定），不用 machen。"
+  },
+  {
+    "level": "B2.1",
+    "q": "Für meinen Traumberuf muss ich lange Arbeitszeiten in ____ nehmen.",
+    "zh": "為了夢想的工作，我必須接受／忍受較長的工時。",
+    "opts": ["Kauf", "Hand", "Blick", "Frage"],
+    "why": "慣用搭配 etwas in Kauf nehmen：為了某目標而接受不利條件。"
+  },
+  {
+    "level": "B2.1",
+    "q": "Die von der Stadt ____ Mittel reichen leider nicht für alle Schulen.",
+    "zh": "市政府所提供的經費很遺憾不足以支應所有學校。",
+    "opts": ["bereitgestellten", "bereitstellenden", "bereitgestellt", "bereitzustellen"],
+    "why": "被動含義的擴展分詞定語（Partizip II 作形容詞修飾名詞 Mittel）：die bereitgestellten Mittel。"
+  },
+  {
+    "level": "B2.1",
+    "q": "Die Ministerin betonte, sie ____ für weitere Gespräche offen.",
+    "zh": "部長強調，她對於進一步會談抱持開放態度（間接引語）。",
+    "opts": ["sei", "wäre", "ist gewesen", "würde sein"],
+    "why": "新聞與正式報導的間接引語（Konjunktiv I）：sein 的第三人稱單數為 sei。"
+  },
+  {
+    "level": "B2.2",
+    "q": "____ einer kurzfristigen Erkrankung musste der Referent seinen Vortrag absagen.",
+    "zh": "由於突發疾病，講者不得不取消他的演講。",
+    "opts": ["Aufgrund", "Trotz", "Anstatt", "Zufolge"],
+    "why": "aufgrund + Genitiv（由於…）是 B2/C1 書面與新聞高頻因果介系詞。"
+  },
+  {
+    "level": "B2.2",
+    "q": "Es kommt mir so vor, als ____ wir dieses Problem schon mehrfach diskutiert.",
+    "zh": "我總覺得我們好像已經討論過這個問題好幾次了。",
+    "opts": ["hätten", "haben", "würden", "seien"],
+    "why": "過去非真實比較子句（省略 ob 時動詞提前）：als hätten wir … diskutiert。"
+  },
+  {
+    "level": "B2.2",
+    "q": "Die neue Regelung tritt erst ab kommendem Monat in ____.",
+    "zh": "這項新規定下個月起才會正式生效。",
+    "opts": ["Kraft", "Wirkung", "Gang", "Geltung"],
+    "why": "固定搭配 in Kraft treten（法律／規定生效）；注意區分 außer Kraft treten（失效）。"
+  },
+  {
+    "level": "B2.2",
+    "q": "Man sollte die Konsequenzen nicht auf die leichte ____ nehmen.",
+    "zh": "不應該把後果看得太輕率（掉以輕心）。",
+    "opts": ["Schulter", "Hand", "Seite", "Waage"],
+    "why": "B2 慣用語 etwas auf die leichte Schulter nehmen：對某事掉以輕心。"
+  },
+  {
+    "level": "C1.1",
+    "q": "____ der ursprüngliche Zeitplan sehr ambitioniert war, gelang die Umsetzung fristgerecht.",
+    "zh": "儘管原本的時程相當緊湊具野心，計畫仍如期完成。",
+    "opts": ["Wenngleich", "Sofern", "Insofern", "Zumal"],
+    "why": "wenngleich（雖然／儘管）屬於 C1 進階書面讓步連接詞，語氣比 obwohl 更正式洗鍊。"
+  },
+  {
+    "level": "C1.1",
+    "q": "Er konnte kaum Deutsch lesen, ____ einen juristischen Vertrag selbstständig prüfen.",
+    "zh": "他連德文都看不太懂，更不用說獨立審閱法律合約了。",
+    "opts": ["geschweige denn", "nichtsdestotrotz", "allenfalls", "hingegen"],
+    "why": "geschweige denn（更不用說、遑論）用於否定語境下的遞進，是 C1 經典連接表達。"
+  },
+  {
+    "level": "C1.1",
+    "q": "Die Studie liefert wertvolle Erkenntnisse, ____ sie auf einer breiten Datenbasis beruht.",
+    "zh": "這份研究提供了寶貴的見解，尤其是因為它建立在龐大的數據基礎上。",
+    "opts": ["zumal", "obsiegte", "wenngleich", "indes"],
+    "why": "zumal（特別是因為、況且）用於補充強化一個本來就成立的理由。"
+  },
+  {
+    "level": "C1.1",
+    "q": "____ aller Kritik hält der Vorstand an seiner langfristigen Strategie fest.",
+    "zh": "不顧各方批評，董事會仍堅持其長期策略。",
+    "opts": ["Ungeachtet", "Anlässlich", "Infolge", "Mithilfe"],
+    "why": "ungeachtet + Genitiv（不顧／不管…）為 C1 高階書面介系詞，比 trotz 更具新聞與評論語氣。"
+  }
+]
