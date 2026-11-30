@@ -12,6 +12,10 @@
       ["Entschuldigung, war es gestern Abend bei uns zu laut?", "不好意思，昨晚我們家會不會太吵？", "主動問比被抱怨好。"],
       ["Sagen Sie einfach Bescheid, wenn Sie etwas brauchen.", "需要什麼儘管跟我說。", "Bescheid sagen：告知。"],
       ["Schönen Tag noch und bis bald!", "祝您今天愉快，回頭見！", "道別的固定說法。"]
+    ],
+    "advanced_phrases": [
+      ["Ich würde es sehr begrüßen, wenn wir für die Ruhezeiten eine gemeinsame Lösung finden könnten.", "如果您願意一起針對安靜時段找個雙方都能接受的做法，我會非常感謝。", "B2 委婉協商：Ich würde es begrüßen, wenn …。", "B2.1"],
+      ["Sollte die Lärmbelästigung trotz wiederholter Rücksprache anhalten, sehe ich mich leider gezwungen, die Hausverwaltung einzuschalten.", "若經多次溝通後噪音問題仍持續，我恐怕不得不請物業管理公司介入。", "C1 正式警告：Sollte …（省略 wenn）＋ sich gezwungen sehen, zu …。", "C1.1"]
     ]
   },
   {
@@ -27,6 +31,10 @@
       ["Könnten wir einen Termin für ein Elterngespräch vereinbaren?", "我們可以約個時間做家長面談嗎？", "einen Termin vereinbaren：約時間。"],
       ["Ich habe den Elternbrief nicht ganz verstanden. Könnten Sie mir das kurz erklären?", "家長通知信我沒有完全看懂，可以請您簡單解釋一下嗎？", "承認沒看懂完全沒問題。"],
       ["Vielen Dank für Ihre Geduld und Ihre Unterstützung.", "非常感謝您的耐心與支持。", "面談結尾的禮貌收尾。"]
+    ],
+    "advanced_phrases": [
+      ["Mir fällt auf, dass mein Kind im Unterricht oft zurückhaltend wirkt – wie schätzen Sie seine Entwicklung ein?", "我注意到孩子在課堂上似乎比較拘謹——您如何評估他目前的發展？", "B2 面談提問：zurückhaltend wirken（顯得內斂）／einschätzen（評估）。", "B2.1"],
+      ["Inwiefern ließe sich der Förderbedarf meines Kindes noch gezielter im Schulalltag berücksichtigen?", "在日常教學中，孩子的個別輔導需求能在多大程度上獲得更精準的照顧？", "C1 精準提問：Inwiefern ließe sich … berücksichtigen?。", "C1.1"]
     ]
   },
   {
@@ -42,6 +50,10 @@
       ["Wie macht ihr das mit den Hausaufgaben?", "你們家功課是怎麼安排的？", "Wie macht ihr das mit …? 很好用的開話題句型。"],
       ["Kommt ihr auch zum Schulfest?", "你們也會來學校園遊會嗎？", "auch 讓問句更自然。"],
       ["Hast du noch Zeit für einen Kaffee?", "你還有時間喝杯咖啡嗎？", "從點頭之交變朋友的一句話。"]
+    ],
+    "advanced_phrases": [
+      ["Ich finde es wichtig, dass die Kinder früh lernen, Konflikte selbst untereinander auszutragen.", "我覺得讓孩子早點學會自己處理彼此之間的小摩擦很重要。", "B2 交流觀點：Konflikte untereinander austragen（彼此解決衝突）。", "B2.1"],
+      ["Ungeachtet unterschiedlicher Erziehungsansätze ziehen wir doch alle am selben Strang, wenn es um das Wohl der Kinder geht.", "儘管教養方式各有不同，但只要事關孩子的福祉，我們其實都是站在同一條船上的。", "C1 慣用語：am selben Strang ziehen（齊心協力）。", "C1.1"]
     ]
   },
   {
@@ -58,6 +70,10 @@
       ["Ich verstehe, dass Sie sich ärgern, aber ich habe nichts falsch gemacht.", "我理解您很生氣，但我沒有做錯任何事。", "承認對方情緒，不承認錯誤。"],
       ["Bitte halten Sie Abstand.", "請保持距離。", "對方靠太近時使用。"],
       ["Wenn Sie so weitermachen, rufe ich die Polizei.", "您再這樣下去，我就報警。", "最後手段，說了就要做到。"]
+    ],
+    "advanced_phrases": [
+      ["Ich bestehe darauf, dass wir diesen Vorfall ruhig und ohne gegenseitige Schuldzuweisungen besprechen.", "我堅持我們應該冷靜討論這起事件，不要互相指責。", "B2 立場表達：darauf bestehen, dass …（堅持…）。", "B2.1"],
+      ["Falls Sie Ihr Verhalten nicht umgehend ändern, behalte ich mir vor, den Vorfall offiziell zu melden.", "如果您不立即停止這種行為，我保留正式申訴／通報的權利。", "C1 嚴正聲明：sich etwas vorbehalten（保留…權利）。", "C1.1"]
     ]
   }
 ]

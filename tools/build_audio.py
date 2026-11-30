@@ -49,6 +49,8 @@ def collect_texts(include_all_episodes: bool = False) -> list[str]:
         for zone in json.loads(life_path.read_text(encoding="utf-8")):
             for phrase in zone.get("phrases", []):
                 add(phrase[0])
+            for phrase in zone.get("advanced_phrases", []):
+                add(phrase[0])
 
     test_path = SITE_DIR / "content/einbuergerung.json"
     if test_path.exists():

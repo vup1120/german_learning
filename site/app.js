@@ -216,7 +216,9 @@
     // opts.examples: ready-made example list; opts.meaningLang: language of `zh` (DW Glossar explains in German).
     const open = !!(ui.open && ui.open[de]);
     const examples = opts.examples || usageExamples(de, zh, note, originalExample);
-    const n = ((ui.exampleCycle || {})[de] || 0) % examples.length;
+    const defaultEx = examples.length > 1 && cefrState().idx >= 2 ? 1 : 0;
+    const rawIdx = (ui.exampleCycle || {})[de];
+    const n = (rawIdx !== undefined ? rawIdx : defaultEx) % examples.length;
     const selected = examples[n];
     const i = put({ de, zh, src, examples });
     return '<div class="card phrase"><div class="phrase-wrap">' +
@@ -343,9 +345,10 @@
     const slangLearned = DATA.slang.filter((x) => S.cards[x.tones[1].de]).length;
     const slangDone = DATA.slang.length > 0 && slangLearned >= DATA.slang.length;
     const life = DATA.life.map((z) => {
-      const learned = z.phrases.filter((p) => S.cards[p[0]]).length;
-      const done = z.phrases.length > 0 && learned >= z.phrases.length;
-      return zone(`#/zone/${z.id}`, ZONE_ICONS[z.id] || 'home', z.de, `${z.zh} · ${z.tagline}`, `${learned} / ${z.phrases.length}`, done ? 'done' : '');
+      const { list } = zonePhrases(z);
+      const learned = list.filter((p) => S.cards[p[0]]).length;
+      const done = list.length > 0 && learned >= list.length;
+      return zone(`#/zone/${z.id}`, ZONE_ICONS[z.id] || 'home', z.de, `${z.zh} · ${z.tagline}`, `${learned} / ${list.length}`, done ? 'done' : '');
     }).join('') + zone('#/slang', 'chat', 'Umgangssprache', '道地口語 · 直譯拆彈 × 三種場合語氣', `${slangLearned} / ${DATA.slang.length}`, slangDone ? 'done' : '');
     const watched = DATA.friends.episodes.filter((e) => S.watched[e.episode_id]).length;
     const friendsDone = DATA.friends.episodes.length > 0 && watched >= DATA.friends.episodes.length;
@@ -475,13 +478,23 @@
     });
   }
 
+  function zonePhrases(z) {
+    const curIdx = cefrState().idx;
+    const unlocked = (z.advanced_phrases || []).filter((p) => {
+      const req = CEFR_LEVELS.indexOf(p[3]);
+      return req >= 0 && req <= curIdx;
+    });
+    return { list: z.phrases.concat(unlocked), locked: (z.advanced_phrases || []).length - unlocked.length };
+  }
   function zoneView(id) {
     const z = DATA.life.find((x) => x.id === id);
     if (!z) return notFound();
-    const prompt = `Wir machen ein Rollenspiel. Du bist ${z.role_de}. Beginne das Gespräch und reagiere natürlich auf das, was ich sage.\n\nIch möchte diese Sätze üben. Schaffe Situationen, in denen ich sie benutzen kann:\n${z.phrases.map((p) => `- ${p[0]}`).join('\n')}\n\n${teacherPrompt()}`;
-    return `${header(z.de, `${z.zh} · ${z.tagline}`, '#/')}
-      <button class="btn ghost" data-act="zone-quiz" data-id="${esc(z.id)}">聽力小測驗 · ${Math.min(5, z.phrases.length)} 題</button>
-      <div class="stack">${z.phrases.map((p) => phraseCard(p[0], p[1], p[2], z.zh)).join('')}</div>
+    const { list, locked } = zonePhrases(z);
+    const prompt = `Wir machen ein Rollenspiel. Du bist ${z.role_de}. Beginne das Gespräch und reagiere natürlich auf das, was ich sage.\n\nIch möchte diese Sätze üben. Schaffe Situationen, in denen ich sie benutzen kann:\n${list.map((p) => `- ${p[0]}`).join('\n')}\n\n${teacherPrompt()}`;
+    return `${header(z.de, `${z.zh} · ${z.tagline} · ${cefrLevel()}`, '#/')}
+      <button class="btn ghost" data-act="zone-quiz" data-id="${esc(z.id)}">聽力小測驗 · ${Math.min(5, list.length)} 題</button>
+      <div class="stack">${list.map((p) => phraseCard(p[0], p[1], p[3] ? `${p[3]} 進階解鎖 · ${p[2]}` : p[2], z.zh)).join('')}</div>
+      ${locked > 0 ? `<div class="card"><p class="muted small">🔒 還有 ${locked} 句 B2.1 / C1.1 進階實戰句，隨程度提升將自動解鎖（目前難度：${cefrLevel()}）。</p></div>` : ''}
       ${promptCard('魔王關 · 角色扮演', '複製提示詞，貼進 ChatGPT 後切到語音模式。', prompt)}`;
   }
   function listenItems(pairs, count, rand = Math.random) {
@@ -1586,7 +1599,7 @@
     },
     'zone-quiz'(el) {
       const z = DATA.life.find((x) => x.id === el.dataset.id);
-      startQuiz(`${z.de} · 聽力`, listenItems(z.phrases, 5), `#/zone/${z.id}`);
+      startQuiz(`${z.de} · 聽力`, listenItems(zonePhrases(z).list, 5), `#/zone/${z.id}`);
     },
     test(el) {
       const mode = el.dataset.mode;
