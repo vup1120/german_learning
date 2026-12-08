@@ -1,8 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-07T15:56:19+00:00",
- "latest": "2026-12-07",
+ "updated": "2026-12-08T15:46:30+00:00",
+ "latest": "2026-12-08",
  "episodes": [
+  {
+   "id": "2026-12-08",
+   "date": "2026-12-08",
+   "title": "Kurz und leicht vom 08.12.2026",
+   "status": "partial",
+   "youtube_id": "-k_1EdRQaU4",
+   "sentences": 0,
+   "glossary": 147,
+   "headlines": []
+  },
   {
    "id": "2026-12-07",
    "date": "2026-12-07",
@@ -10,7 +20,7 @@
    "status": "partial",
    "youtube_id": "dsrAR7ThXRE",
    "sentences": 0,
-   "glossary": 143,
+   "glossary": 147,
    "headlines": []
   },
   {
