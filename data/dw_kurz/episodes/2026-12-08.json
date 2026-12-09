@@ -16,562 +16,562 @@
   "copyright": "© Deutsche Welle",
   "program_url": "https://www.dw.com/kurzundleicht",
   "url": "https://learngerman.dw.com/de/kurz-und-leicht/s-69137519",
-  "fetched_at": "2026-12-08T15:46:30+00:00"
+  "fetched_at": "2026-12-09T18:12:47+00:00"
  },
  "headlines": [],
  "stories": [],
  "glossary": [
   {
    "id": "g1",
+   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
+   "say": "Ministerpräsident, -en/Ministerpräsidentin",
+   "definition": "hier: der Chef/die Chefin der Regierung eines deutschen Bundeslands",
+   "story": null
+  },
+  {
+   "id": "g2",
+   "term": "gewählt werden",
+   "say": "gewählt werden",
+   "definition": "hier: bei einer Wahl eine politische Aufgabe bekommen",
+   "story": null
+  },
+  {
+   "id": "g3",
+   "term": "Abgeordneter, Abgeordnete/Abgeordnete,",
+   "say": "Abgeordneter, Abgeordnete/Abgeordnete",
+   "definition": "eine Person im Parlament: Menschen haben sie gewählt",
+   "story": null
+  },
+  {
+   "id": "g4",
+   "term": "etwas/jemanden als etwas/jemanden ein|stufen",
+   "say": "etwas/jemanden als etwas/jemanden einstufen",
+   "definition": "sagen, dass etwas/jemand zu einer bestimmten Gruppe gehört oder bestimmte Eigenschaften hat",
+   "story": null
+  },
+  {
+   "id": "g5",
+   "term": "gegen jemanden/etwas protestieren",
+   "say": "gegen jemanden/etwas protestieren",
+   "definition": "auf die Straße gehen, weil man gegen jemanden/etwas ist",
+   "story": null
+  },
+  {
+   "id": "g6",
+   "term": "Demokrat, -en/Demokratin, -nen",
+   "say": "Demokrat, -en/Demokratin",
+   "definition": "ein Mitglied einer politischen Partei in den USA",
+   "story": null
+  },
+  {
+   "id": "g7",
+   "term": "(jemandem) drohen",
+   "say": "(jemandem) drohen",
+   "definition": "jemandem sagen, dass man vielleicht etwas Schlimmes tut, wenn er etwas (nicht) tut",
+   "story": null
+  },
+  {
+   "id": "g8",
+   "term": "jemanden ab|ziehen",
+   "say": "jemanden abziehen",
+   "definition": "hier: dafür sorgen, dass Soldaten ein Land verlassen",
+   "story": null
+  },
+  {
+   "id": "g9",
+   "term": "gegen jemanden/etwas protestieren",
+   "say": "gegen jemanden/etwas protestieren",
+   "definition": "auf die Straße gehen, weil man gegen jemanden/etwas ist",
+   "story": null
+  },
+  {
+   "id": "g10",
+   "term": "Demonstrant, -en/Demonstrantin, -nen",
+   "say": "Demonstrant, -en/Demonstrantin",
+   "definition": "eine Person: sie geht auf die Straße, weil sie gegen jemanden/etwas ist",
+   "story": null
+  },
+  {
+   "id": "g11",
+   "term": "jemanden mit Molotow-Cocktails bewerfen",
+   "say": "jemanden mit Molotow-Cocktails bewerfen",
+   "definition": "brennende Flaschen auf jemanden werfen",
+   "story": null
+  },
+  {
+   "id": "g12",
+   "term": "korrupt",
+   "say": "korrupt",
+   "definition": "so, dass jemand Geld oder Geschenke bekommt und dafür etwas tut, was er eigentlich nicht darf",
+   "story": null
+  },
+  {
+   "id": "g13",
+   "term": "zurück|treten",
+   "say": "zurücktreten",
+   "definition": "hier: eine politische Arbeit nicht mehr machen und sein Amt aufgeben",
+   "story": null
+  },
+  {
+   "id": "g14",
    "term": "jemanden zurück|schicken",
    "say": "jemanden zurückschicken",
    "definition": "als Staat eine Person in ihr Land bringen: sie will aber in dem anderen Land bleiben",
    "story": null
   },
   {
-   "id": "g2",
+   "id": "g15",
    "term": "geplant sein; etwas ist geplant",
    "say": "geplant sein; etwas ist geplant",
    "definition": "man hat entschieden, dass man etwas machen will",
    "story": null
   },
   {
-   "id": "g3",
+   "id": "g16",
    "term": "muslimisch",
    "say": "muslimisch",
    "definition": "so, dass die Religion von einer Person der Islam ist",
    "story": null
   },
   {
-   "id": "g4",
+   "id": "g17",
    "term": "Völkermord an jemandem begehen",
    "say": "Völkermord an jemandem begehen",
    "definition": "sehr viele Menschen einer bestimmten Gruppe in einem Land töten",
    "story": null
   },
   {
-   "id": "g5",
+   "id": "g18",
    "term": "verschwinden",
    "say": "verschwinden",
    "definition": "plötzlich nicht mehr da sein; niemand weiß, wo jemand/etwas ist",
    "story": null
   },
   {
-   "id": "g6",
+   "id": "g19",
    "term": "insgesamt",
    "say": "insgesamt",
    "definition": "zusammen",
    "story": null
   },
   {
-   "id": "g7",
+   "id": "g20",
    "term": "an Bord",
    "say": "an Bord",
    "definition": "in einem Flugzeug oder auf einem Schiff",
    "story": null
   },
   {
-   "id": "g8",
+   "id": "g21",
    "term": "bisher",
    "say": "bisher",
    "definition": "bis jetzt",
    "story": null
   },
   {
-   "id": "g9",
+   "id": "g22",
    "term": "etwas veröffentlichen",
    "say": "etwas veröffentlichen",
    "definition": "hier: etwas öffentlich zeigen",
    "story": null
   },
   {
-   "id": "g10",
+   "id": "g23",
    "term": "leistungsstark",
    "say": "leistungsstark",
    "definition": "so, dass ein Gerät besonders gut arbeitet",
    "story": null
   },
   {
-   "id": "g11",
+   "id": "g24",
    "term": "entfernt",
    "say": "entfernt",
    "definition": "(weit) weg",
    "story": null
   },
   {
-   "id": "g12",
+   "id": "g25",
    "term": "Oppositionsführer, -/Oppositionsführerin, -nen",
    "say": "Oppositionsführer, -/Oppositionsführerin",
    "definition": "eine Person: sie leitet eine Gruppe von Politikerinnen/Politikern oder Parteien; diese sind nicht Teil der Regierung",
    "story": null
   },
   {
-   "id": "g13",
+   "id": "g26",
    "term": "eine Regierung bilden",
    "say": "eine Regierung bilden",
    "definition": "mehrere politische Gruppen zusammenbringen und so das Land leiten",
    "story": null
   },
   {
-   "id": "g14",
+   "id": "g27",
    "term": "Erfolg haben",
    "say": "Erfolg haben",
    "definition": "hier: etwas schaffen",
    "story": null
   },
   {
-   "id": "g15",
+   "id": "g28",
    "term": "jemanden ab|lösen",
    "say": "jemanden ablösen",
    "definition": "ab jetzt etwas machen/sein: vorher hat es lange ein anderer gemacht",
    "story": null
   },
   {
-   "id": "g16",
+   "id": "g29",
    "term": "jemandem etwas vor|werfen",
    "say": "jemandem etwas vorwerfen",
    "definition": "sagen, dass jemand etwas Falsches oder Schlechtes gemacht hat",
    "story": null
   },
   {
-   "id": "g17",
+   "id": "g30",
    "term": "Staatsfeind, -e/Staatsfeindin, -nen",
    "say": "Staatsfeind, -e/Staatsfeindin",
    "definition": "eine Person: sie ist gegen ein Land und gefährlich für die Sicherheit des Landes",
    "story": null
   },
   {
-   "id": "g18",
+   "id": "g31",
    "term": "jemanden/etwas an|greifen",
    "say": "jemanden/etwas angreifen",
    "definition": "hier: eine militärische Aktion auf Orte, um sie kaputt zu machen (Substantiv: der Angriff)",
    "story": null
   },
   {
-   "id": "g19",
+   "id": "g32",
    "term": "laut Behörden",
    "say": "laut Behörden",
    "definition": "wie z. B. die Polizei oder eine andere staatliche Stelle sagt",
    "story": null
   },
   {
-   "id": "g20",
+   "id": "g33",
    "term": "jemanden unterstützen",
    "say": "jemanden unterstützen",
    "definition": "hier: für jemanden sein und ihm (z. B. mit Geld oder Waffen) helfen",
    "story": null
   },
   {
-   "id": "g21",
+   "id": "g34",
    "term": "aus|brechen",
    "say": "ausbrechen",
    "definition": "hier: plötzlich beginnen/passieren",
    "story": null
   },
   {
-   "id": "g22",
+   "id": "g35",
    "term": "unklar",
    "say": "unklar",
    "definition": "hier: nicht sicher, so, dass man etwas nicht genau weiß",
    "story": null
   },
   {
-   "id": "g23",
+   "id": "g36",
    "term": "an etwas beteiligt sein",
    "say": "an etwas beteiligt sein",
    "definition": "hier: bei etwas mitmachen; dabei sein",
    "story": null
   },
   {
-   "id": "g24",
+   "id": "g37",
    "term": "in Folge",
    "say": "in Folge",
    "definition": "einer nach dem anderen",
    "story": null
   },
   {
-   "id": "g25",
+   "id": "g38",
    "term": "etwas an|greifen",
    "say": "etwas angreifen",
    "definition": "plötzlich Gewalt gegen etwas anwenden, zum Beispiel mit Bomben (Substantiv: der Angriff)",
    "story": null
   },
   {
-   "id": "g26",
+   "id": "g39",
    "term": "etwas beschädigen",
    "say": "etwas beschädigen",
    "definition": "etwas (teilweise) kaputtmachen",
    "story": null
   },
   {
-   "id": "g27",
+   "id": "g40",
    "term": "eine Botschafterin/einen Botschafter ein|bestellen",
    "say": "eine Botschafterin/einen Botschafter einbestellen",
    "definition": "sagen, dass der Botschafter eines Landes kommen soll, weil man mit ihm sprechen möchte",
    "story": null
   },
   {
-   "id": "g28",
+   "id": "g41",
    "term": "gezielt",
    "say": "gezielt",
    "definition": "so, dass etwas das Ziel ist",
    "story": null
   },
   {
-   "id": "g29",
+   "id": "g42",
    "term": "sowieso schon",
    "say": "sowieso schon",
    "definition": "ohne, dass etwas Bestimmtes passiert",
    "story": null
   },
   {
-   "id": "g30",
+   "id": "g43",
    "term": "planetarisch",
    "say": "planetarisch",
    "definition": "als Planet; hier: als Erde",
    "story": null
   },
   {
-   "id": "g31",
+   "id": "g44",
    "term": "UN-Generalsekretär, -e/UN-Generalsekretärin, -nen",
    "say": "UN-Generalsekretär, -e/UN-Generalsekretärin",
    "definition": "die Chefin/der Chef der UNO",
    "story": null
   },
   {
-   "id": "g32",
+   "id": "g45",
    "term": "etwas ein|räumen",
    "say": "etwas einräumen",
    "definition": "sagen, dass etwas wahr ist, obwohl man das nicht gern sagen möchte",
    "story": null
   },
   {
-   "id": "g33",
+   "id": "g46",
    "term": "mutmaßlich",
    "say": "mutmaßlich",
    "definition": "wahrscheinlich",
    "story": null
   },
   {
-   "id": "g34",
+   "id": "g47",
    "term": "Spion, -e/Spionin, -nen",
    "say": "Spion, -e/Spionin",
    "definition": "eine Person: sie sammelt geheime Informationen und gibt sie zum Beispiel an ein anderes Land weiter",
    "story": null
   },
   {
-   "id": "g35",
+   "id": "g48",
    "term": "sensibel",
    "say": "sensibel",
    "definition": "hier: so, dass etwas nur wenige Personen wissen sollen",
    "story": null
   },
   {
-   "id": "g36",
+   "id": "g49",
    "term": "etwas treffen",
    "say": "etwas treffen",
    "definition": "hier: mit einer Waffe etwas beschädigen oder kaputt machen",
    "story": null
   },
   {
-   "id": "g37",
+   "id": "g50",
    "term": "beschädigt werden",
    "say": "beschädigt werden",
    "definition": "teilweise kaputt gehen; einen Schaden bekommen",
    "story": null
   },
   {
-   "id": "g38",
+   "id": "g51",
    "term": "zuvor",
    "say": "zuvor",
    "definition": "vorher",
    "story": null
   },
   {
-   "id": "g39",
+   "id": "g52",
    "term": "Außenminister, -/Außenministerin, -nen",
    "say": "Außenminister, -/Außenministerin",
    "definition": "ein Politiker oder eine Politikerin in der Regierung: er/sie kümmert sich um die Beziehungen zu anderen Ländern",
    "story": null
   },
   {
-   "id": "g40",
+   "id": "g53",
    "term": "sich von etwas nicht ein|schüchtern lassen",
    "say": "sich von etwas nicht einschüchtern lassen",
    "definition": "sich von etwas keine Angst machen lassen",
    "story": null
   },
   {
-   "id": "g41",
+   "id": "g54",
    "term": "jemanden unterstützen",
    "say": "jemanden unterstützen",
    "definition": "jemandem helfen",
    "story": null
   },
   {
-   "id": "g42",
+   "id": "g55",
    "term": "etwas fordern",
    "say": "etwas fordern",
    "definition": "sagen, dass man etwas will",
    "story": null
   },
   {
-   "id": "g43",
+   "id": "g56",
    "term": "zuvor",
    "say": "zuvor",
    "definition": "vorher",
    "story": null
   },
   {
-   "id": "g44",
+   "id": "g57",
    "term": "etwas fest|stellen",
    "say": "etwas feststellen",
    "definition": "hier: etwas herausfinden und sagen, dass es so ist",
    "story": null
   },
   {
-   "id": "g45",
+   "id": "g58",
    "term": "Kriegsverbrechen begehen",
    "say": "Kriegsverbrechen begehen",
    "definition": "schlimme Gewalt in einem Konflikt ausüben: sie ist auch im Krieg verboten",
    "story": null
   },
   {
-   "id": "g46",
+   "id": "g59",
    "term": "einen Gesetzentwurf verabschieden",
    "say": "einen Gesetzentwurf verabschieden",
    "definition": "offiziell für einen Vorschlag für ein neues Gesetz stimmen",
    "story": null
   },
   {
-   "id": "g47",
+   "id": "g60",
    "term": "Sexualstraftäter,-/Sexualstraftäterin, -nen",
    "say": "Sexualstraftäter,-/Sexualstraftäterin",
    "definition": "eine Person: sie hat etwas verbotenes Sexuelles getan, zum Beispiel Sex mit einer Person gehabt, die das nicht wollte",
    "story": null
   },
   {
-   "id": "g48",
+   "id": "g61",
    "term": "etwas schwärzen",
    "say": "etwas schwärzen",
    "definition": "hier: eine Textstelle schwarz markieren, damit man sie nicht mehr lesen kann",
    "story": null
   },
   {
-   "id": "g49",
+   "id": "g62",
    "term": "etwas zurück|halten",
    "say": "etwas zurückhalten",
    "definition": "hier: etwas behalten und nicht herausgeben; etwas nicht veröffentlichen",
    "story": null
   },
   {
-   "id": "g50",
+   "id": "g63",
    "term": "mutmaßlich",
    "say": "mutmaßlich",
    "definition": "wahrscheinlich",
    "story": null
   },
   {
-   "id": "g51",
+   "id": "g64",
    "term": "Spion, -e/Spionin, -nen",
    "say": "Spion, -e/Spionin",
    "definition": "eine Person: sie sammelt geheime Informationen und gibt sie zum Beispiel an ein anderes Land weiter",
    "story": null
   },
   {
-   "id": "g52",
+   "id": "g65",
    "term": "sensibel",
    "say": "sensibel",
    "definition": "hier: so, dass etwas nur wenige Personen wissen sollen",
    "story": null
   },
   {
-   "id": "g53",
+   "id": "g66",
    "term": "trotz",
    "say": "trotz",
    "definition": "obwohl etwas dagegenspricht",
    "story": null
   },
   {
-   "id": "g54",
+   "id": "g67",
    "term": "aus Gründen der nationalen Sicherheit",
    "say": "aus Gründen der nationalen Sicherheit",
    "definition": "weil man ein Land in einer gefährlichen Situation schützen will",
    "story": null
   },
   {
-   "id": "g55",
+   "id": "g68",
    "term": "zuvor",
    "say": "zuvor",
    "definition": "vorher",
    "story": null
   },
   {
-   "id": "g56",
+   "id": "g69",
    "term": "für etwas verantwortlich sein",
    "say": "für etwas verantwortlich sein",
    "definition": "hier: etwas gemacht haben",
    "story": null
   },
   {
-   "id": "g57",
+   "id": "g70",
    "term": "Millliardär, -/Milliardärin, -nen",
    "say": "Millliardär, -/Milliardärin",
    "definition": "eine Person: sie besitzt eine oder mehrere Milliarden Dollar, Euro oder Geld einer anderen Währung",
    "story": null
   },
   {
-   "id": "g58",
+   "id": "g71",
    "term": "Investor, -en/Investorin, -nen",
    "say": "Investor, -en/Investorin",
    "definition": "eine Person: sie steckt Geld in Projekte, weil sie damit mehr Geld verdienen will",
    "story": null
   },
   {
-   "id": "g59",
+   "id": "g72",
    "term": "Philanthrop, -en/Philanthropin, -nen",
    "say": "Philanthrop, -en/Philanthropin",
    "definition": "eine Person: sie gibt Geld für Projekte, die Menschen helfen",
    "story": null
   },
   {
-   "id": "g60",
+   "id": "g73",
    "term": "wertvoll",
    "say": "wertvoll",
    "definition": "teuer",
    "story": null
   },
   {
-   "id": "g61",
+   "id": "g74",
    "term": "zurück|treten",
    "say": "zurücktreten",
    "definition": "aufhören; nicht mehr in einem Amt oder einer Position arbeiten",
    "story": null
   },
   {
-   "id": "g62",
+   "id": "g75",
    "term": "etwas an|kündigen",
    "say": "etwas ankündigen",
    "definition": "sagen, dass man etwas machen will",
    "story": null
   },
   {
-   "id": "g63",
+   "id": "g76",
    "term": "etwas vereiteln",
    "say": "etwas vereiteln",
    "definition": "machen, dass etwas (z. B. ein Plan, ein Vorhaben) nicht funktioniert",
    "story": null
   },
   {
-   "id": "g64",
+   "id": "g77",
    "term": "einen hybriden Krieg führen",
    "say": "einen hybriden Krieg führen",
    "definition": "ein Land mit verschiedenen offenen und versteckten Mitteln angreifen, zum Beispiel mit Cyberangriffen, Sabotage oder Brandanschlägen",
    "story": null
   },
   {
-   "id": "g65",
+   "id": "g78",
    "term": "jemanden an|greifen",
    "say": "jemanden angreifen",
    "definition": "plötzlich Gewalt gegen jemanden benutzen; jemanden attackieren",
    "story": null
   },
   {
-   "id": "g66",
+   "id": "g79",
    "term": "etwas bestätigen",
    "say": "etwas bestätigen",
    "definition": "hier: offiziell sagen, dass etwas (eine Entscheidung) richtig war",
-   "story": null
-  },
-  {
-   "id": "g67",
-   "term": "Diktator, -en/Diktatorin, -nen",
-   "say": "Diktator, -en/Diktatorin",
-   "definition": "eine nicht demokratisch gewählte Person: sie hat allein die Macht in einem Land, und das Land ist nicht frei",
-   "story": null
-  },
-  {
-   "id": "g68",
-   "term": "Anwalt, Anwälte/Anwältin, -nen",
-   "say": "Anwalt, Anwälte/Anwältin",
-   "definition": "eine Person: sie hilft Menschen bei rechtlichen Problemen und spricht z. B. vor Gericht für Menschen, die vielleicht etwas Verbotenes getan haben",
-   "story": null
-  },
-  {
-   "id": "g69",
-   "term": "gegen etwas protestieren",
-   "say": "gegen etwas protestieren",
-   "definition": "demonstrieren; auf die Straße gehen, weil man für oder gegen etwas ist",
-   "story": null
-  },
-  {
-   "id": "g70",
-   "term": "konservativ",
-   "say": "konservativ",
-   "definition": "politisch eher rechts; so, dass man alte Regeln behalten will und gesellschaftlich nicht sehr offen für neue Ideen ist",
-   "story": null
-  },
-  {
-   "id": "g71",
-   "term": "eine Koalition bilden",
-   "say": "eine Koalition bilden",
-   "definition": "mit anderen Parteien zusammen ein Land regieren oder führen",
-   "story": null
-  },
-  {
-   "id": "g72",
-   "term": "rechtsradikal",
-   "say": "rechtsradikal",
-   "definition": "politisch sehr weit rechts: sehr nationalistisch und gegen bestimmte Gruppen von Menschen",
-   "story": null
-  },
-  {
-   "id": "g73",
-   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
-   "say": "Ministerpräsident, -en/Ministerpräsidentin",
-   "definition": "der Regierungschef/die Regierungschefin",
-   "story": null
-  },
-  {
-   "id": "g74",
-   "term": "zurück|treten",
-   "say": "zurücktreten",
-   "definition": "hier: sein politisches Amt abgeben und nicht mehr weiter in einer bestimmten Position arbeiten",
-   "story": null
-  },
-  {
-   "id": "g75",
-   "term": "Sozialdemokrat, -en/Sozialdemokratin, -nen",
-   "say": "Sozialdemokrat, -en/Sozialdemokratin",
-   "definition": "hier: eine Person: sie gehört zu einer politischen Gruppe (Partei) der linken Mitte; sie sagt, dass ihr Gerechtigkeit sehr wichtig ist",
-   "story": null
-  },
-  {
-   "id": "g76",
-   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
-   "say": "Ministerpräsident, -en/Ministerpräsidentin",
-   "definition": "der Regierungschef/die Regierungschefin",
-   "story": null
-  },
-  {
-   "id": "g77",
-   "term": "konservativ",
-   "say": "konservativ",
-   "definition": "politisch eher rechts; so, dass man alte Regeln behalten will und gesellschaftlich nicht sehr offen für neue Ideen ist",
-   "story": null
-  },
-  {
-   "id": "g78",
-   "term": "rechtsradikal",
-   "say": "rechtsradikal",
-   "definition": "politisch sehr weit rechts: sehr nationalistisch und gegen bestimmte Gruppen von Menschen",
-   "story": null
-  },
-  {
-   "id": "g79",
-   "term": "eine Regierung bilden",
-   "say": "eine Regierung bilden",
-   "definition": "mehrere politische Gruppen zusammenbringen und so das Land leiten",
    "story": null
   },
   {
@@ -583,37 +583,37 @@
   },
   {
    "id": "g81",
-   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
-   "say": "Ministerpräsident, -en/Ministerpräsidentin",
-   "definition": "der Regierungschef/die Regierungschefin",
+   "term": "Anwalt, Anwälte/Anwältin, -nen",
+   "say": "Anwalt, Anwälte/Anwältin",
+   "definition": "eine Person: sie hilft Menschen bei rechtlichen Problemen und spricht z. B. vor Gericht für Menschen, die vielleicht etwas Verbotenes getan haben",
    "story": null
   },
   {
    "id": "g82",
-   "term": "Oppositionsführer, -/Oppositionsführerin, -nen",
-   "say": "Oppositionsführer, -/Oppositionsführerin",
-   "definition": "eine Person: sie leitet eine Gruppe von Politikerinnen/Politikern oder Parteien; sie sind nicht Teil der Regierung",
+   "term": "gegen etwas protestieren",
+   "say": "gegen etwas protestieren",
+   "definition": "demonstrieren; auf die Straße gehen, weil man für oder gegen etwas ist",
    "story": null
   },
   {
    "id": "g83",
-   "term": "gemeinsam",
-   "say": "gemeinsam",
-   "definition": "so, dass man etwas zusammen macht",
+   "term": "konservativ",
+   "say": "konservativ",
+   "definition": "politisch eher rechts; so, dass man alte Regeln behalten will und gesellschaftlich nicht sehr offen für neue Ideen ist",
    "story": null
   },
   {
    "id": "g84",
-   "term": "sich einigen",
-   "say": "sich einigen",
-   "definition": "eine gemeinsame Lösung finden",
+   "term": "eine Koalition bilden",
+   "say": "eine Koalition bilden",
+   "definition": "mit anderen Parteien zusammen ein Land regieren oder führen",
    "story": null
   },
   {
    "id": "g85",
-   "term": "Anhänger, -/Anhängerin, -nen",
-   "say": "Anhänger, -/Anhängerin",
-   "definition": "hier: eine Person: sie findet jemanden (z. B. einen Politiker) gut und unterstützt ihn",
+   "term": "rechtsradikal",
+   "say": "rechtsradikal",
+   "definition": "politisch sehr weit rechts: sehr nationalistisch und gegen bestimmte Gruppen von Menschen",
    "story": null
   },
   {
@@ -625,429 +625,471 @@
   },
   {
    "id": "g87",
+   "term": "zurück|treten",
+   "say": "zurücktreten",
+   "definition": "hier: sein politisches Amt abgeben und nicht mehr weiter in einer bestimmten Position arbeiten",
+   "story": null
+  },
+  {
+   "id": "g88",
+   "term": "Sozialdemokrat, -en/Sozialdemokratin, -nen",
+   "say": "Sozialdemokrat, -en/Sozialdemokratin",
+   "definition": "hier: eine Person: sie gehört zu einer politischen Gruppe (Partei) der linken Mitte; sie sagt, dass ihr Gerechtigkeit sehr wichtig ist",
+   "story": null
+  },
+  {
+   "id": "g89",
+   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
+   "say": "Ministerpräsident, -en/Ministerpräsidentin",
+   "definition": "der Regierungschef/die Regierungschefin",
+   "story": null
+  },
+  {
+   "id": "g90",
+   "term": "konservativ",
+   "say": "konservativ",
+   "definition": "politisch eher rechts; so, dass man alte Regeln behalten will und gesellschaftlich nicht sehr offen für neue Ideen ist",
+   "story": null
+  },
+  {
+   "id": "g91",
+   "term": "rechtsradikal",
+   "say": "rechtsradikal",
+   "definition": "politisch sehr weit rechts: sehr nationalistisch und gegen bestimmte Gruppen von Menschen",
+   "story": null
+  },
+  {
+   "id": "g92",
+   "term": "eine Regierung bilden",
+   "say": "eine Regierung bilden",
+   "definition": "mehrere politische Gruppen zusammenbringen und so das Land leiten",
+   "story": null
+  },
+  {
+   "id": "g93",
+   "term": "Diktator, -en/Diktatorin, -nen",
+   "say": "Diktator, -en/Diktatorin",
+   "definition": "eine nicht demokratisch gewählte Person: sie hat allein die Macht in einem Land, und das Land ist nicht frei",
+   "story": null
+  },
+  {
+   "id": "g94",
+   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
+   "say": "Ministerpräsident, -en/Ministerpräsidentin",
+   "definition": "der Regierungschef/die Regierungschefin",
+   "story": null
+  },
+  {
+   "id": "g95",
+   "term": "Oppositionsführer, -/Oppositionsführerin, -nen",
+   "say": "Oppositionsführer, -/Oppositionsführerin",
+   "definition": "eine Person: sie leitet eine Gruppe von Politikerinnen/Politikern oder Parteien; sie sind nicht Teil der Regierung",
+   "story": null
+  },
+  {
+   "id": "g96",
+   "term": "gemeinsam",
+   "say": "gemeinsam",
+   "definition": "so, dass man etwas zusammen macht",
+   "story": null
+  },
+  {
+   "id": "g97",
+   "term": "sich einigen",
+   "say": "sich einigen",
+   "definition": "eine gemeinsame Lösung finden",
+   "story": null
+  },
+  {
+   "id": "g98",
+   "term": "Anhänger, -/Anhängerin, -nen",
+   "say": "Anhänger, -/Anhängerin",
+   "definition": "hier: eine Person: sie findet jemanden (z. B. einen Politiker) gut und unterstützt ihn",
+   "story": null
+  },
+  {
+   "id": "g99",
+   "term": "Ministerpräsident, -en/Ministerpräsidentin, -nen",
+   "say": "Ministerpräsident, -en/Ministerpräsidentin",
+   "definition": "der Regierungschef/die Regierungschefin",
+   "story": null
+  },
+  {
+   "id": "g100",
    "term": "jemanden zum Tode verurteilen",
    "say": "jemanden zum Tode verurteilen",
    "definition": "jemandem mit dem Tod bestrafen: ein Gericht sagt, dass der Staat einen Menschen töten soll, weil er etwas Schlimmes getan hat",
    "story": null
   },
   {
-   "id": "g88",
+   "id": "g101",
    "term": "sich auf etwas einigen",
    "say": "sich auf etwas einigen",
    "definition": "so lange diskutieren, bis alle mit einem Vorschlag einverstanden sind",
    "story": null
   },
   {
-   "id": "g89",
+   "id": "g102",
    "term": "mit einer Blockade drohen",
    "say": "mit einer Blockade drohen",
    "definition": "hier: sagen, dass man nicht mehr mit den anderen zusammenarbeitet und etwas stoppt, wenn jemand etwas nicht macht",
    "story": null
   },
   {
-   "id": "g90",
+   "id": "g103",
    "term": "langfristig",
    "say": "langfristig",
    "definition": "hier: so, dass etwas mehrere Jahre betrifft; für die Dauer von einigen Jahren",
    "story": null
   },
   {
-   "id": "g91",
+   "id": "g104",
    "term": "kentern",
    "say": "kentern",
    "definition": "hier: auf dem Wasser umkippen und auf der Seite oder mit dem unteren Teil nach oben auf dem Wasser liegen",
    "story": null
   },
   {
-   "id": "g92",
+   "id": "g105",
    "term": "etwas an Bord haben",
    "say": "etwas an Bord haben",
    "definition": "etwas auf einem Schiff (oder einem Flugzeug) transportieren; etwas mitnehmen",
    "story": null
   },
   {
-   "id": "g93",
+   "id": "g106",
    "term": "in etwas gelangen",
    "say": "in etwas gelangen",
    "definition": "hier: in etwas (z. B. ins Wasser) hineinkommen",
    "story": null
   },
   {
-   "id": "g94",
+   "id": "g107",
    "term": "etwas verschieben",
    "say": "etwas verschieben",
    "definition": "etwas nicht wie geplant stattfinden lassen und später machen",
    "story": null
   },
   {
-   "id": "g95",
+   "id": "g108",
    "term": "etwas erwarten",
    "say": "etwas erwarten",
    "definition": "hier: denken, dass etwas wahrscheinlich passiert",
    "story": null
   },
   {
-   "id": "g96",
+   "id": "g109",
    "term": "für etwas sorgen",
    "say": "für etwas sorgen",
    "definition": "hier: machen, dass etwas passiert; etwas bewirken",
    "story": null
   },
   {
-   "id": "g97",
+   "id": "g110",
    "term": "Feuer fangen",
    "say": "Feuer fangen",
    "definition": "anfangen zu brennen; so sein, dass es plötzlich Feuer gibt",
    "story": null
   },
   {
-   "id": "g98",
+   "id": "g111",
    "term": "laut ... Behörden",
    "say": "laut ... Behörden",
    "definition": "wie z. B. die Regierung, die Polizei oder eine andere offizielle Institution sagt",
    "story": null
   },
   {
-   "id": "g99",
+   "id": "g112",
    "term": "brennend",
    "say": "brennend",
    "definition": "so, dass an einem Ort ein Feuer ist",
    "story": null
   },
   {
-   "id": "g100",
+   "id": "g113",
    "term": "jemanden identifizieren",
    "say": "jemanden identifizieren",
    "definition": "jemanden erkennen und sagen, wer die Person ist",
    "story": null
   },
   {
-   "id": "g101",
+   "id": "g114",
    "term": "mehrere",
    "say": "mehrere",
    "definition": "einige; viele",
    "story": null
   },
   {
-   "id": "g102",
+   "id": "g115",
    "term": "(auf etwas) fällig werden",
    "say": "(auf etwas) fällig werden",
    "definition": "so sein, dass jemand etwas bezahlen muss",
    "story": null
   },
   {
-   "id": "g103",
+   "id": "g116",
    "term": "etwas exportieren",
    "say": "etwas exportieren",
    "definition": "etwas an ein anderes Land verkaufen",
    "story": null
   },
   {
-   "id": "g104",
+   "id": "g117",
    "term": "frühestens",
    "say": "frühestens",
    "definition": "auf jeden Fall erst dann; nicht früher und vielleicht später",
    "story": null
   },
   {
-   "id": "g105",
+   "id": "g118",
    "term": "zu|stimmen",
    "say": "zustimmen",
    "definition": "sagen, dass man mit etwas einverstanden ist",
    "story": null
   },
   {
-   "id": "g106",
+   "id": "g119",
    "term": "etwas vor etwas schützen",
    "say": "etwas vor etwas schützen",
    "definition": "dafür sorgen, dass etwas sicher ist und nicht in Gefahr durch etwas ist",
    "story": null
   },
   {
-   "id": "g107",
+   "id": "g120",
    "term": "Taikonaut, -en/Taikonautin, -nen",
    "say": "Taikonaut, -en/Taikonautin",
    "definition": "der Raumfahrer/die Raumfahrerin (nur in China, sonst auch: Astronaut, Astronautin)",
    "story": null
   },
   {
-   "id": "g108",
+   "id": "g121",
    "term": "an Bord",
    "say": "an Bord",
    "definition": "hier: in einem Raumschiff",
    "story": null
   },
   {
-   "id": "g109",
+   "id": "g122",
    "term": "etwas verbessern",
    "say": "etwas verbessern",
    "definition": "etwas besser machen",
    "story": null
   },
   {
-   "id": "g110",
+   "id": "g123",
    "term": "jemanden verurteilen",
    "say": "jemanden verurteilen",
    "definition": "hier: offiziell entscheiden, dass jemand etwas Verbotenes getan hat und dass es Konsequenzen (eine Strafe) gibt",
    "story": null
   },
   {
-   "id": "g111",
+   "id": "g124",
    "term": "jemandem etwas vor|werfen",
    "say": "jemandem etwas vorwerfen",
    "definition": "sagen, dass jemand etwas Schlechtes oder Verbotenes getan hat; man weiß aber nicht, ob das stimmt (Substantiv: der Vorwurf)",
    "story": null
   },
   {
-   "id": "g112",
+   "id": "g125",
    "term": "gegen ein Urteil Berufung ein|legen",
    "say": "gegen ein Urteil Berufung einlegen",
    "definition": "mit der Entscheidung eines Richters nicht einverstanden sein; man will, dass ein anderes Gericht noch mal über den Fall entscheidet",
    "story": null
   },
   {
-   "id": "g113",
+   "id": "g126",
    "term": "Herzog, -e/Herzogin, -nen",
    "say": "Herzog, -e/Herzogin",
    "definition": "der/die Adelige; hier: ein Mitglied der britischen Königsfamilie",
    "story": null
   },
   {
-   "id": "g114",
+   "id": "g127",
    "term": "vor Gericht stehen",
    "say": "vor Gericht stehen",
    "definition": "jemand muss zu einer Institution: dort entscheidet ein Richter/eine Richterin, ob er/sie eine Strafe bekommt",
    "story": null
   },
   {
-   "id": "g115",
+   "id": "g128",
    "term": "jemanden an|klagen",
    "say": "jemanden anklagen",
    "definition": "sagen, dass jemand etwas Verbotenes getan hat und versuchen, dass er dafür eine Strafe bekommt",
    "story": null
   },
   {
-   "id": "g116",
+   "id": "g129",
    "term": "jemanden fest|nehmen",
    "say": "jemanden festnehmen",
    "definition": "(als Polizei) jemanden verhaften; jemanden mitnehmen und z. B. ins Gefängnis bringen",
    "story": null
   },
   {
-   "id": "g117",
+   "id": "g130",
    "term": "Spion, -e/Spionin, -nen",
    "say": "Spion, -e/Spionin",
    "definition": "eine Person: sie sammelt heimlich Informationen über jemanden/etwas und gibt diese an andere (z. B. an andere Staaten) weiter",
    "story": null
   },
   {
-   "id": "g118",
+   "id": "g131",
    "term": "etwas regeln",
    "say": "etwas regeln",
    "definition": "hier: ein Problem lösen; sich um etwas kümmern",
    "story": null
   },
   {
-   "id": "g119",
+   "id": "g132",
    "term": "steigen",
    "say": "steigen",
    "definition": "hier: mehr Wert sein; teurer werden",
    "story": null
   },
   {
-   "id": "g120",
+   "id": "g133",
    "term": "etwas ins Weltall schicken",
    "say": "etwas ins Weltall schicken",
    "definition": "etwas in den Weltraum (das Universum) bringen",
    "story": null
   },
   {
-   "id": "g121",
+   "id": "g134",
    "term": "laut",
    "say": "laut",
    "definition": "hier: so, wie jemand gesagt hat",
    "story": null
   },
   {
-   "id": "g122",
+   "id": "g135",
    "term": "startklar",
    "say": "startklar",
    "definition": "so, dass ein Fahrzeug oder Flugzeug seine Fahrt oder seinen Flug beginnen kann",
    "story": null
   },
   {
-   "id": "g123",
+   "id": "g136",
    "term": "zu etwas gehören",
    "say": "zu etwas gehören",
    "definition": "ein Teil von etwas (z. B. von einem Land) sein",
    "story": null
   },
   {
-   "id": "g124",
+   "id": "g137",
    "term": "jemanden retten",
    "say": "jemanden retten",
    "definition": "eine Person aus einer Gefahrensituation herausholen und an einen sicheren Ort bringen",
    "story": null
   },
   {
-   "id": "g125",
+   "id": "g138",
    "term": "in der ersten Novemberhälfte",
    "say": "in der ersten Novemberhälfte",
    "definition": "in der Zeit vom 1. bis zum 15. November",
    "story": null
   },
   {
-   "id": "g126",
+   "id": "g139",
    "term": "sich auf etwas einigen",
    "say": "sich auf etwas einigen",
    "definition": "so lange diskutieren, bis alle mit einem Vorschlag einverstanden sind",
    "story": null
   },
   {
-   "id": "g127",
+   "id": "g140",
    "term": "Generalsekretär, -e/Generalsekretärin, -nen",
    "say": "Generalsekretär, -e/Generalsekretärin",
    "definition": "die wichtigste Person in einer internationalen Organisation",
    "story": null
   },
   {
-   "id": "g128",
+   "id": "g141",
    "term": "sinken",
    "say": "sinken",
    "definition": "hier: im Wasser untergehen; vollständig unter Wasser sein",
    "story": null
   },
   {
-   "id": "g129",
+   "id": "g142",
    "term": "etwas an|greifen",
    "say": "etwas angreifen",
    "definition": "hier: etwas mit Gewalt und Waffen kaputt machen (Substantiv: der Angriff)",
    "story": null
   },
   {
-   "id": "g130",
+   "id": "g143",
    "term": "etwas treffen",
    "say": "etwas treffen",
    "definition": "hier: etwas mit einer Waffe erreichen, beschädigen oder kaputt machen",
    "story": null
   },
   {
-   "id": "g131",
+   "id": "g144",
    "term": "jemanden identifizieren",
    "say": "jemanden identifizieren",
    "definition": "jemanden erkennen und sagen, wer die Person ist",
    "story": null
   },
   {
-   "id": "g132",
+   "id": "g145",
    "term": "zerstört",
    "say": "zerstört",
    "definition": "kaputt",
    "story": null
   },
   {
-   "id": "g133",
+   "id": "g146",
    "term": "entscheidend",
    "say": "entscheidend",
    "definition": "sehr wichtig",
    "story": null
   },
   {
-   "id": "g134",
+   "id": "g147",
    "term": "Einfluss auf jemanden/etwas aus|üben",
    "say": "Einfluss auf jemanden/etwas ausüben",
    "definition": "eine Wirkung auf jemanden/etwas haben; versuchen, dass jemand etwas Bestimmtes tut",
    "story": null
   },
   {
-   "id": "g135",
+   "id": "g148",
    "term": "muslimisch",
    "say": "muslimisch",
    "definition": "so, dass die Religion von einer Person der Islam ist",
    "story": null
   },
   {
-   "id": "g136",
+   "id": "g149",
    "term": "fliehen",
    "say": "fliehen",
    "definition": "von einem Ort weglaufen oder weggehen, weil es gefährlich ist",
    "story": null
   },
   {
-   "id": "g137",
+   "id": "g150",
    "term": "Ermittlungen ein|leiten",
    "say": "Ermittlungen einleiten",
    "definition": "eine Untersuchung beginnen: man will wissen, ob jemand etwas Verbotenes getan hat",
    "story": null
   },
   {
-   "id": "g138",
+   "id": "g151",
    "term": "Staatschef, -s/ Staatschefin, -nen",
    "say": "Staatschef, -s/ Staatschefin",
    "definition": "die wichtigste politische Person in einem Land",
    "story": null
   },
   {
-   "id": "g139",
+   "id": "g152",
    "term": "am Rand(e)",
    "say": "am Rand(e)",
    "definition": "hier: neben oder zusätzlich von etwas (z. B. einer Veranstaltung)",
    "story": null
   },
   {
-   "id": "g140",
+   "id": "g153",
    "term": "einen Dialog (über etwas) führen",
    "say": "einen Dialog (über etwas) führen",
    "definition": "(über etwas) miteinander sprechen",
-   "story": null
-  },
-  {
-   "id": "g141",
-   "term": "am Rande",
-   "say": "am Rande",
-   "definition": "hier: zusätzlich zu etwas: eine große Veranstaltung findet statt und daneben gibt es noch kleinere Treffen",
-   "story": null
-  },
-  {
-   "id": "g142",
-   "term": "überhaupt",
-   "say": "überhaupt",
-   "definition": "hier: jemals; in der ganzen Geschichte",
-   "story": null
-  },
-  {
-   "id": "g143",
-   "term": "laut Behörden",
-   "say": "laut Behörden",
-   "definition": "wie z. B. die Regierung, die Polizei oder eine andere offizielle Institution sagt",
-   "story": null
-  },
-  {
-   "id": "g144",
-   "term": "etwas beschädigen",
-   "say": "etwas beschädigen",
-   "definition": "etwas teilweise kaputt machen",
-   "story": null
-  },
-  {
-   "id": "g145",
-   "term": "bereits",
-   "say": "bereits",
-   "definition": "schon",
-   "story": null
-  },
-  {
-   "id": "g146",
-   "term": "vor Ort",
-   "say": "vor Ort",
-   "definition": "am Ort; an dieser Stelle",
-   "story": null
-  },
-  {
-   "id": "g147",
-   "term": "EU-Kommissionspräsident, -en/EU-Kommissionspräsidentin, -nen",
-   "say": "EU-Kommissionspräsident, -en/EU-Kommissionspräsidentin",
-   "definition": "der Chef/die Chefin der Regierung der Europäischen Union; der höchste Politiker/die höchste Politikerin in der Europäischen Union",
    "story": null
   }
  ]
