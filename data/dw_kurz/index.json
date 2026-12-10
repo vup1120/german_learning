@@ -1,8 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-09T18:12:47+00:00",
- "latest": "2026-12-09",
+ "updated": "2026-12-10T19:59:05+00:00",
+ "latest": "2026-12-10",
  "episodes": [
+  {
+   "id": "2026-12-10",
+   "date": "2026-12-10",
+   "title": "Kurz und leicht vom 10.12.2026",
+   "status": "partial",
+   "youtube_id": "berWn2_hIaQ",
+   "sentences": 0,
+   "glossary": 162,
+   "headlines": []
+  },
   {
    "id": "2026-12-09",
    "date": "2026-12-09",
@@ -10,7 +20,7 @@
    "status": "partial",
    "youtube_id": "xRLu8Acr-zE",
    "sentences": 0,
-   "glossary": 153,
+   "glossary": 162,
    "headlines": []
   },
   {
@@ -20,7 +30,7 @@
    "status": "partial",
    "youtube_id": "-k_1EdRQaU4",
    "sentences": 0,
-   "glossary": 153,
+   "glossary": 162,
    "headlines": []
   },
   {
@@ -30,7 +40,7 @@
    "status": "partial",
    "youtube_id": "dsrAR7ThXRE",
    "sentences": 0,
-   "glossary": 153,
+   "glossary": 162,
    "headlines": []
   },
   {
