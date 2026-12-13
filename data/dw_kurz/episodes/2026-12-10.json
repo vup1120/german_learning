@@ -5,18 +5,13 @@
  "title": "Kurz und leicht vom 10.12.2026",
  "level": "A2",
  "status": "partial",
- "video": {
-  "youtube_id": "berWn2_hIaQ",
-  "title": "Deutsch lernen mit Videos | Kurz und leicht vom 10.12.2026 | mit deutschen Untertiteln",
-  "published": "2026-12-10T15:30:42+00:00",
-  "url": "https://www.youtube.com/watch?v=berWn2_hIaQ"
- },
+ "video": null,
  "source": {
   "provider": "Deutsche Welle",
   "copyright": "© Deutsche Welle",
   "program_url": "https://www.dw.com/kurzundleicht",
   "url": "https://learngerman.dw.com/de/kurz-und-leicht/s-69137519",
-  "fetched_at": "2026-12-11T21:12:41+00:00"
+  "fetched_at": "2026-12-13T06:35:56+00:00"
  },
  "headlines": [],
  "stories": [],
