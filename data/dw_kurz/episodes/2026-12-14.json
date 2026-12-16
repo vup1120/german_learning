@@ -5,7 +5,12 @@
  "title": "Kurz und leicht vom 14.12.2026",
  "level": "A2",
  "status": "partial",
- "video": null,
+ "video": {
+  "youtube_id": "OsEequAnIr4",
+  "title": "Deutsch lernen mit Videos | Kurz und leicht vom 14.12.2026 | mit deutschen Untertiteln",
+  "published": "2026-12-14T14:16:36+00:00",
+  "url": "https://www.youtube.com/watch?v=OsEequAnIr4"
+ },
  "source": {
   "provider": "Deutsche Welle",
   "copyright": "© Deutsche Welle",
