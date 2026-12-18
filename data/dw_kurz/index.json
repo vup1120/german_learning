@@ -1,8 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-17T17:20:21+00:00",
- "latest": "2026-12-17",
+ "updated": "2026-12-18T16:55:17+00:00",
+ "latest": "2026-12-18",
  "episodes": [
+  {
+   "id": "2026-12-18",
+   "date": "2026-12-18",
+   "title": "Kurz und leicht vom 18.12.2026",
+   "status": "partial",
+   "youtube_id": "EQp2sLL84Jo",
+   "sentences": 0,
+   "glossary": 167,
+   "headlines": []
+  },
   {
    "id": "2026-12-17",
    "date": "2026-12-17",
